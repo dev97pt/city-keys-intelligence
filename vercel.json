@@ -23,6 +23,6 @@
   ],
   "rewrites": [
     {"source": "/KTTC", "destination": "/KTTC/index.html"},
-    {"source": "/KTTC/(.*)", "destination": "/KTTC/app.html"}
+    {"source": "/KTTC/:path((?!assets/).*)", "destination": "/KTTC/app.html"}
   ]
 }

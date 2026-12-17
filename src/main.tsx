@@ -2,6 +2,7 @@ import { hydrate, QueryClient } from "@tanstack/react-query";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.tsx";
+import { preloadPage } from "./lib/readyPage";
 import "./index.css";
 
 // After a new release, an open tab may ask for page files that no longer exist. Reload once to get the new version.
@@ -24,7 +25,10 @@ const app = <App queryClient={queryClient} router={BrowserRouter} />;
 // The Portuguese legal texts share an address with the ready-made English ones, so they start fresh.
 const isReady = root.hasChildNodes() && !new URLSearchParams(window.location.search).has("lang");
 if (isReady) {
-  hydrateRoot(root, app);
+  const path = window.location.pathname.slice(import.meta.env.BASE_URL.length - 1) || "/";
+  const start = () => hydrateRoot(root, app);
+  // If the page's code can't be fetched, start anyway and let the normal error handling deal with it.
+  Promise.resolve(preloadPage(path)).then(start, start);
 } else {
   root.replaceChildren();
   createRoot(root).render(app);
