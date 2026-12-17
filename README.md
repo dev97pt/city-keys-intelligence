@@ -31,7 +31,7 @@ Set these in the Supabase dashboard under Edge Functions > Secrets.
 | --- | --- | --- |
 | `ANTHROPIC_API_KEY` | `ai-chat` | AI assistant (Claude) |
 | `RESEND_API_KEY` | `partner-enquiry` | Sends partner enquiries by email |
-| `ENQUIRY_FROM_EMAIL` | `partner-enquiry` | Sender, on a domain verified in Resend |
+| `ENQUIRY_FROM_EMAIL` | `partner-enquiry` | Sender. Currently `onboarding@resend.dev`, which only delivers to the Resend account owner. Other recipients need a verified domain |
 | `ENQUIRY_TO_EMAIL` | `partner-enquiry` | Optional. Defaults to `services@kingsncompany.com` |
 
 Enquiries are always saved and shown in Admin Panel > Partner Enquiries, even if email isn't set up.
@@ -40,4 +40,4 @@ Enquiries are always saved and shown in Admin Panel > Partner Enquiries, even if
 
 ## Switches
 
-`src/config/site.ts` holds the Property Ownership Tours link and `NEIGHBORHOOD_INTEL_ENABLED`. Set it to `true` to bring Neighborhood Intel back everywhere.
+`src/config/site.ts` holds the Property Ownership Tours link and `NEIGHBORHOOD_INTEL_ENABLED`. Set it to `true` to bring Neighborhood Intel back everywhere. `AI_ASSISTANT_ENABLED` does the same for the AI assistant; set `ANTHROPIC_API_KEY` first.

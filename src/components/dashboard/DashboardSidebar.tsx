@@ -32,7 +32,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
-import { NEIGHBORHOOD_INTEL_ENABLED, TOURS_URL } from "@/config/site";
+import { AI_ASSISTANT_ENABLED, NEIGHBORHOOD_INTEL_ENABLED, TOURS_URL } from "@/config/site";
 
 const mainItems = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
@@ -45,7 +45,7 @@ const mainItems = [
   { title: "Tips", url: "/dashboard/tips", icon: Lightbulb },
   { title: "Community", url: "/dashboard/community", icon: Users },
   { title: "Deal Calculators", url: "/dashboard/calculators", icon: Calculator },
-  { title: "AI Assistant", url: "/dashboard/ai-assistant", icon: Bot },
+  ...(AI_ASSISTANT_ENABLED ? [{ title: "AI Assistant", url: "/dashboard/ai-assistant", icon: Bot }] : []),
 ];
 
 export function DashboardSidebar() {

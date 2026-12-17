@@ -35,7 +35,7 @@ import ExplorePage from "./pages/ExplorePage";
 import CountryPage from "./pages/CountryPage";
 import CityPage from "./pages/CityPage";
 import NotFound from "./pages/NotFound";
-import { NEIGHBORHOOD_INTEL_ENABLED } from "./config/site";
+import { AI_ASSISTANT_ENABLED, NEIGHBORHOOD_INTEL_ENABLED } from "./config/site";
 
 const queryClient = new QueryClient();
 
@@ -72,7 +72,7 @@ const App = () => (
               <Route path="experiences" element={<ToursRedirect />} />
               <Route path="community" element={<Community />} />
               <Route path="calculators" element={<DealCalculators />} />
-              <Route path="ai-assistant" element={<AIAssistant />} />
+              <Route path="ai-assistant" element={AI_ASSISTANT_ENABLED ? <AIAssistant /> : <Navigate to="/dashboard" replace />} />
               <Route path="admin" element={<AdminPanel />} />
               <Route path="courses" element={<Courses />} />
               <Route path="courses/:courseId" element={<CourseDetail />} />

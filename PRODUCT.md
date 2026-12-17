@@ -44,6 +44,7 @@ One vetted membership combining guides, deal math, community, vetted professiona
 - The deal calculator and AI assistant give estimates and general guidance on property, tax and visas. Results depend on the user's assumptions.
 - **Partners:** members fill in an enquiry form; Ismael makes the introductions. There is no searchable directory.
 - **Templates and Tips:** live sections, filled by admins. The landing page marks them "Launching soon" until they have content.
+- **AI assistant:** switched off for now with `AI_ASSISTANT_ENABLED` in `src/config/site.ts`, until the Claude API key is added. Do not mention it in copy while it is off.
 - **Neighborhood Intel:** switched off for now with `NEIGHBORHOOD_INTEL_ENABLED` in `src/config/site.ts`. Do not mention it in copy while it is off.
 - **Experiences:** Property Ownership Tours, private or group, in Portugal and Cabo Verde, booked at https://www.kingsncompany.com/POT. The unused `HowItWorksSection.tsx` still describes the older Explorer and Builder trips; do not reuse it.
 
