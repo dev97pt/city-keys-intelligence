@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useParams, Link } from "react-router-dom";
 import { appUrl } from "@/config/site";
 import { supabase } from "@/integrations/supabase/client";
+import { useCountry } from "@/lib/destinations";
+import { usePageMeta } from "@/lib/pageMeta";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { MapPin, ArrowLeft, TrendingUp, Shield, Train, Star } from "lucide-react";
@@ -21,35 +23,29 @@ interface NeighborhoodStat {
 
 export default function CityPage() {
   const { countrySlug, citySlug } = useParams<{ countrySlug: string; citySlug: string }>();
-  const [country, setCountry] = useState<{ id: string; name: string; slug: string } | null>(null);
-  const [city, setCity] = useState<{ id: string; name: string; slug: string; description: string | null } | null>(null);
-  const [neighborhoods, setNeighborhoods] = useState<NeighborhoodStat[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { data, isLoading: loading } = useCountry(countrySlug);
+  const country = data?.country;
+  const city = data?.cities.find((c) => c.slug === citySlug);
 
-  useEffect(() => {
-    if (!countrySlug || !citySlug) return;
-    (async () => {
-      const { data: co } = await supabase.from("countries").select("id,name,slug").eq("slug", countrySlug).single();
-      if (!co) { setLoading(false); return; }
-      setCountry(co);
-      const { data: ci } = await supabase.from("cities").select("id,name,slug,description").eq("slug", citySlug).eq("country_id", co.id).single();
-      if (!ci) { setLoading(false); return; }
-      setCity(ci);
-      if (NEIGHBORHOOD_INTEL_ENABLED) {
-        const { data: ns } = await supabase.from("neighborhood_stats").select("*").eq("city_id", ci.id).order("name");
-        setNeighborhoods(ns || []);
-      }
-      setLoading(false);
-    })();
-  }, [countrySlug, citySlug]);
+  const { data: neighborhoods = [] } = useQuery({
+    queryKey: ["neighborhood-stats", city?.id],
+    enabled: NEIGHBORHOOD_INTEL_ENABLED && Boolean(city),
+    queryFn: async (): Promise<NeighborhoodStat[]> => {
+      const { data, error } = await supabase.from("neighborhood_stats").select("*").eq("city_id", city!.id).order("name");
+      if (error) throw error;
+      return data;
+    },
+  });
 
-  useEffect(() => {
-    if (city && country) {
-      document.title = `${city.name}, ${country.name} – Real Estate Investment Guide | KTTC`;
-      const meta = document.querySelector('meta[name="description"]');
-      if (meta) meta.setAttribute("content", `Investment guide for ${city.name}, ${country.name}. City papers, deal calculators and partner introductions.`);
-    }
-  }, [city, country]);
+  usePageMeta(
+    city && country
+      ? {
+          title: `${city.name}, ${country.name} – Real Estate Investment Guide | KTTC`,
+          description: `Investment guide for ${city.name}, ${country.name}. City papers, deal calculators and partner introductions.`,
+          path: `/explore/${country.slug}/${city.slug}`,
+        }
+      : null,
+  );
 
   if (loading) {
     return (

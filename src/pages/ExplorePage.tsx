@@ -1,32 +1,19 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { appUrl } from "@/config/site";
-import { supabase } from "@/integrations/supabase/client";
+import { useCountries } from "@/lib/destinations";
+import { usePageMeta } from "@/lib/pageMeta";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { Globe, ArrowRight } from "lucide-react";
 
-interface Country {
-  id: string;
-  name: string;
-  slug: string;
-  is_active: boolean;
-}
-
 export default function ExplorePage() {
-  const [countries, setCountries] = useState<Country[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { data: countries = [], isLoading: loading } = useCountries();
 
-  useEffect(() => {
-    document.title = "Explore Investment Destinations | Keys to the City";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Browse real estate investment destinations across Europe. City guides, deal calculators and partner introductions by KTTC.");
-
-    supabase.from("countries").select("*").eq("is_active", true).order("name").then(({ data }) => {
-      setCountries(data || []);
-      setLoading(false);
-    });
-  }, []);
+  usePageMeta({
+    title: "Explore Investment Destinations | Keys to the City",
+    description: "Browse real estate investment destinations across Europe. City guides, deal calculators and partner introductions by KTTC.",
+    path: "/explore",
+  });
 
   const jsonLd = {
     "@context": "https://schema.org",

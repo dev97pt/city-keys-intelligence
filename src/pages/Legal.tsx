@@ -4,6 +4,7 @@ import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Navbar } from "@/components/landing/Navbar";
 import { TERMS_VERSION } from "@/config/site";
+import { usePageMeta } from "@/lib/pageMeta";
 import privacyEn from "@/content/legal/privacy.en.md?raw";
 import privacyPt from "@/content/legal/privacy.pt.md?raw";
 import termsEn from "@/content/legal/terms.en.md?raw";
@@ -11,12 +12,12 @@ import termsPt from "@/content/legal/terms.pt.md?raw";
 
 const PAGES = {
   privacy: {
-    en: { title: "Privacy policy", text: privacyEn },
-    pt: { title: "Política de privacidade", text: privacyPt },
+    en: { title: "Privacy policy", description: "What personal data Keys to the City collects, why, who can see it, and your rights.", text: privacyEn },
+    pt: { title: "Política de privacidade", description: "Que dados pessoais a Keys to the City recolhe, porquê, quem os pode ver e os seus direitos.", text: privacyPt },
   },
   terms: {
-    en: { title: "Terms of membership", text: termsEn },
-    pt: { title: "Termos de adesão", text: termsPt },
+    en: { title: "Terms of membership", description: "The rules for applying to and using a Keys to the City membership.", text: termsEn },
+    pt: { title: "Termos de adesão", description: "As regras para se candidatar à Keys to the City e usar a sua adesão.", text: termsPt },
   },
 };
 
@@ -53,13 +54,10 @@ export default function Legal({ page }: { page: keyof typeof PAGES }) {
   const { title, text } = PAGES[page][lang];
   const labels = LABELS[lang];
 
+  usePageMeta({ title: `${title} | Keys to the City`, description: PAGES[page][lang].description, path: `/${page}` });
+
   useEffect(() => {
     window.scrollTo(0, 0);
-    const previous = document.title;
-    document.title = `${title} | Keys to the City`;
-    return () => {
-      document.title = previous;
-    };
   }, [title]);
 
   return (

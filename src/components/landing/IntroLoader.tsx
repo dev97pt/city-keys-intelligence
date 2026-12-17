@@ -21,7 +21,7 @@ export function IntroLoader({ onComplete }: { onComplete: () => void }) {
     <AnimatePresence>
       {phase !== "done" && (
         <motion.div
-          className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden"
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden motion-reduce:hidden"
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4 }}
         >

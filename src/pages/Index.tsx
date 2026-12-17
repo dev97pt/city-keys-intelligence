@@ -8,12 +8,19 @@ import { PlatformSection } from "@/components/landing/PlatformSection";
 import { FounderSection } from "@/components/landing/FounderSection";
 import { CTASection } from "@/components/landing/CTASection";
 import { Footer } from "@/components/landing/Footer";
+import { HOME_META, usePageMeta } from "@/lib/pageMeta";
 import { motion, MotionConfig, useReducedMotion } from "framer-motion";
 
 const Index = () => {
   const reduceMotion = useReducedMotion();
+  const [loaderDone, setLoaderDone] = useState(false);
+
+  usePageMeta(HOME_META);
+
   // The intro is pure motion, so skip it for visitors who ask for less of it
-  const [loaderDone, setLoaderDone] = useState(() => !!reduceMotion);
+  useEffect(() => {
+    if (reduceMotion) setLoaderDone(true);
+  }, [reduceMotion]);
 
   const handleLoaderComplete = useCallback(() => {
     setLoaderDone(true);
