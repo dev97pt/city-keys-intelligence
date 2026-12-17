@@ -2,7 +2,7 @@ import nodemailer from "npm:nodemailer@10.6.7";
 import { corsHeaders, json, requireAdmin } from "../_shared/member.ts";
 import { escapeHtml } from "../_shared/email.ts";
 
-const SITE_URL = Deno.env.get("SITE_URL") ?? "https://city-keys-intelligence.vercel.app";
+const SITE_URL = Deno.env.get("SITE_URL") ?? "https://www.kingsncompany.com/KTTC";
 const SMTP_PORT = Number(Deno.env.get("SMTP_PORT") ?? 465);
 const SMTP_USER = Deno.env.get("SMTP_USER") ?? "services@kingsncompany.com";
 

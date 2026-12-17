@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { appUrl } from "@/config/site";
 import { supabase } from "@/integrations/supabase/client";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
@@ -76,7 +77,7 @@ export default function CityPage() {
     name: city.name,
     containedInPlace: { "@type": "Country", name: country.name },
     description: city.description || `Real estate investment guide for ${city.name}`,
-    url: `${window.location.origin}/explore/${country.slug}/${city.slug}`,
+    url: appUrl(`explore/${country.slug}/${city.slug}`),
   };
 
   const ratingColor = (rating: string | null) => {
