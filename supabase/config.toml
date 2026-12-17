@@ -23,8 +23,8 @@ verify_jwt = false
 verify_jwt = false
 
 [auth]
-site_url = "https://city-keys-intelligence.vercel.app"
-additional_redirect_urls = ["https://city-keys-intelligence.vercel.app/**", "http://localhost:8080/**"]
+site_url = "https://www.kingsncompany.com/KTTC"
+additional_redirect_urls = ["https://www.kingsncompany.com/KTTC", "https://www.kingsncompany.com/KTTC/**", "https://kingsncompany.com/KTTC", "https://kingsncompany.com/KTTC/**", "https://city-keys-intelligence.vercel.app/**", "http://localhost:8080/**"]
 
 # Account emails. Apply with: supabase config push --remote
 [auth.email.template.confirmation]

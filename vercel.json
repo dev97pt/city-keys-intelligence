@@ -16,5 +16,13 @@
       ]
     }
   ],
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "redirects": [
+    {"source": "/", "has": [{"type": "host", "value": "city-keys-intelligence.vercel.app"}], "destination": "https://www.kingsncompany.com/KTTC", "permanent": false},
+    {"source": "/:path((?!KTTC(?:/|$)).+)", "has": [{"type": "host", "value": "city-keys-intelligence.vercel.app"}], "destination": "https://www.kingsncompany.com/KTTC/:path", "permanent": false},
+    {"source": "/", "destination": "/KTTC", "permanent": false}
+  ],
+  "rewrites": [
+    {"source": "/KTTC", "destination": "/KTTC/index.html"},
+    {"source": "/KTTC/(.*)", "destination": "/KTTC/index.html"}
+  ]
 }

@@ -10,7 +10,7 @@ Needs Node.js 22 or later.
 
 ```sh
 npm ci
-npm run dev     # http://localhost:8080
+npm run dev     # http://localhost:8080/KTTC/
 npm test
 npm run build
 ```
@@ -42,3 +42,10 @@ Enquiries are always saved and shown in Admin Panel > Partner Enquiries, even if
 ## Switches
 
 `src/config/site.ts` holds the Property Ownership Tours link and `NEIGHBORHOOD_INTEL_ENABLED`. Set it to `true` to bring Neighborhood Intel back everywhere. `AI_ASSISTANT_ENABLED` does the same for the AI assistant; set `ANTHROPIC_API_KEY` first.
+
+## Web address
+
+The app is served at `https://www.kingsncompany.com/KTTC`. The Kings 'n Company website (a separate project) forwards `/KTTC` to this project on Vercel; see `vercel.json` in both.
+
+- `base` in `vite.config.ts` sets the folder. Use React Router links, and `appUrl()` from `src/config/site.ts` for full addresses, instead of starting a path with `/`.
+- The old address, `city-keys-intelligence.vercel.app`, forwards to the new one, except for `/KTTC`, which the company website needs.

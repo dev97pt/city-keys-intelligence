@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { appUrl } from "@/config/site";
 import { supabase } from "@/integrations/supabase/client";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
@@ -75,7 +76,7 @@ export default function CountryPage() {
     "@type": "Place",
     name: country.name,
     description: `Real estate investment opportunities in ${country.name}`,
-    url: `${window.location.origin}/explore/${country.slug}`,
+    url: appUrl(`explore/${country.slug}`),
   };
 
   return (

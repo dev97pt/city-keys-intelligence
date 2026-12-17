@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { appUrl } from "@/config/site";
 import { supabase } from "@/integrations/supabase/client";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
@@ -35,7 +36,7 @@ export default function ExplorePage() {
     itemListElement: countries.map((c, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      item: { "@type": "Place", name: c.name, url: `${window.location.origin}/explore/${c.slug}` },
+      item: { "@type": "Place", name: c.name, url: appUrl(`explore/${c.slug}`) },
     })),
   };
 

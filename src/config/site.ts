@@ -6,3 +6,6 @@ export const NEIGHBORHOOD_INTEL_ENABLED: boolean = false;
 
 /** Set to true to show the AI assistant, once ANTHROPIC_API_KEY is set in Supabase. */
 export const AI_ASSISTANT_ENABLED: boolean = false;
+
+/** Full web address of a page in this app, including the /KTTC folder it lives in. */
+export const appUrl = (path = "") => `${window.location.origin}${import.meta.env.BASE_URL}${path}`;

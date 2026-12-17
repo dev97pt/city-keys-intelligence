@@ -25,7 +25,7 @@ Deno.serve(async (req) => {
     const sent = await emailTeam(`New membership application: ${name}`, [
       ["Name", name],
       ["Email", user.email],
-      ["Review it", `${Deno.env.get("SITE_URL") ?? "https://city-keys-intelligence.vercel.app"}/dashboard/admin`],
+      ["Review it", `${Deno.env.get("SITE_URL") ?? "https://www.kingsncompany.com/KTTC"}/dashboard/admin`],
     ], user.email);
     if (!sent) await admin.from("application_notices").delete().eq("user_id", user_id);
     return json({ success: true });

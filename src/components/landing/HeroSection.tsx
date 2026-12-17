@@ -10,7 +10,7 @@ export function HeroSection() {
       <div className="absolute inset-0 overflow-hidden">
         {/* Background image with fade-in and slow zoom animation */}
         <motion.img
-          src="/hero-bg.jpg"
+          src={`${import.meta.env.BASE_URL}hero-bg.jpg`}
           alt="Luxury penthouse view over Tagus River at sunset"
           className="h-full w-full object-cover object-center"
           initial={{ opacity: 0, scale: 1.05 }}
