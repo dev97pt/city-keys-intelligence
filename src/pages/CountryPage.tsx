@@ -1,52 +1,27 @@
-import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { appUrl } from "@/config/site";
-import { supabase } from "@/integrations/supabase/client";
+import { useCountry } from "@/lib/destinations";
+import { usePageMeta } from "@/lib/pageMeta";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { MapPin, ArrowRight, Building2, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-interface Country {
-  id: string;
-  name: string;
-  slug: string;
-  currency_code: string;
-}
-
-interface City {
-  id: string;
-  name: string;
-  slug: string;
-  description: string | null;
-}
-
 export default function CountryPage() {
   const { slug } = useParams<{ slug: string }>();
-  const [country, setCountry] = useState<Country | null>(null);
-  const [cities, setCities] = useState<City[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { data, isLoading: loading } = useCountry(slug);
+  const country = data?.country;
+  const cities = data?.cities ?? [];
 
-  useEffect(() => {
-    if (!slug) return;
-    (async () => {
-      const { data: c } = await supabase.from("countries").select("*").eq("slug", slug).single();
-      if (c) {
-        setCountry(c);
-        const { data: ct } = await supabase.from("cities").select("*").eq("country_id", c.id);
-        setCities(ct || []);
-      }
-      setLoading(false);
-    })();
-  }, [slug]);
-
-  useEffect(() => {
-    if (country) {
-      document.title = `Invest in ${country.name} Real Estate | Keys to the City`;
-      const meta = document.querySelector('meta[name="description"]');
-      if (meta) meta.setAttribute("content", `Discover real estate investment opportunities in ${country.name}. City guides, deal calculators and partner introductions by KTTC.`);
-    }
-  }, [country]);
+  usePageMeta(
+    country
+      ? {
+          title: `Invest in ${country.name} Real Estate | Keys to the City`,
+          description: `Discover real estate investment opportunities in ${country.name}. City guides, deal calculators and partner introductions by KTTC.`,
+          path: `/explore/${country.slug}`,
+        }
+      : null,
+  );
 
   if (loading) {
     return (

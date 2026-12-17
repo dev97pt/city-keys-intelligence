@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { appUrl, TERMS_VERSION } from "@/config/site";
 import { supabase } from "@/integrations/supabase/client";
+import { SocialSignIn } from "@/components/auth/SocialSignIn";
+import { TermsCheckbox } from "@/components/auth/TermsCheckbox";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -45,7 +47,9 @@ export default function Signup() {
           Create your account to apply. We review every application, usually within 24–48 hours.
         </p>
 
-        <form onSubmit={handleSignup} className="mt-8 space-y-4">
+        <SocialSignIn />
+
+        <form onSubmit={handleSignup} className="mt-6 space-y-4">
           <div>
             <Label htmlFor="name">Full Name</Label>
             <Input
@@ -81,20 +85,7 @@ export default function Signup() {
               className="mt-1"
             />
           </div>
-          <div className="flex items-start gap-3 pt-1">
-            <input
-              id="terms"
-              type="checkbox"
-              required
-              className="mt-0.5 h-5 w-5 shrink-0 accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            />
-            <label htmlFor="terms" className="text-sm leading-relaxed text-muted-foreground">
-              I'm 18 or over, I accept the{" "}
-              <Link to="/terms" target="_blank" className="text-primary underline underline-offset-4">terms</Link>
-              {" "}and I've read the{" "}
-              <Link to="/privacy" target="_blank" className="text-primary underline underline-offset-4">privacy policy</Link>.
-            </label>
-          </div>
+          <TermsCheckbox />
           <Button
             type="submit"
             disabled={loading}

@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        serif: ['"Playfair Display"', 'serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['"Playfair Display"', '"Playfair Display Fallback"', 'serif'],
+        sans: ['Inter', '"Inter Fallback"', 'system-ui', 'sans-serif'],
         mono: ['"Geist Mono"', 'monospace'],
       },
       colors: {

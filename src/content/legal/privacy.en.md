@@ -9,6 +9,7 @@ Keys to the City is a Kings 'n Company initiative, run by Caminhos Obstinados - 
 | Data | Why we use it | Legal basis |
 | --- | --- | --- |
 | Name, email address and password (stored in a protected form we cannot read) | To create your account, review your application and let you sign in | Steps you ask for before a contract, and our contract with you |
+| If you continue with Google or Apple: your name, email address, and (from Google) your profile picture link. We never see that password, and Apple may give us a private relay address instead of your own | To create your account and let you sign in without a separate password | Steps you ask for before a contract, and our contract with you |
 | Application status, and when you accepted our terms | To decide on and manage membership | Steps you ask for before a contract, and our contract with you |
 | Your relocation stage, main goal, target country and target city | To tailor your dashboard | Our contract with you |
 | Profile photo (optional) | To show beside your name | Our legitimate interest in a friendly community; you choose whether to add one |
@@ -18,7 +19,7 @@ Keys to the City is a Kings 'n Company initiative, run by Caminhos Obstinados - 
 | Messages you send us | To reply | Our legitimate interest in answering you |
 | Technical data, such as IP address, browser and request logs | To deliver the service, keep it secure and fix problems | Our legitimate interest in a secure service |
 
-You need to give your name, email address and a password to apply. Everything else is optional, but some features won't work without it.
+You need to give your name and email address to apply, and either choose a password or continue with Google or Apple. Everything else is optional, but some features won't work without it.
 
 Please don't put sensitive information, such as health details or identity document numbers, in posts or enquiry notes.
 
@@ -45,6 +46,7 @@ We don't sell your personal data or use it for third-party advertising.
 | Resend | Emails applications and partner enquiries to our team |
 | Namecheap Private Email | Our mailbox, and account and approval emails |
 | Google Fonts | Fonts. Your browser sends Google your IP address to load them |
+| Google and Apple | Sign-in, only if you choose to continue with one of them. They learn that you use Keys to the City |
 | YouTube and Vimeo | Lesson videos, when a lesson uses them. They may set their own cookies |
 
 Some providers are based in, or may process data in, countries outside the European Economic Area, including the United States. The law allows this only with safeguards, such as a European Commission adequacy decision or standard contractual clauses. Email us to ask which safeguard applies to a provider.

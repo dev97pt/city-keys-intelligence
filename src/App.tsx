@@ -1,6 +1,6 @@
-import { lazy, Suspense } from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { lazy, Suspense, type ReactNode } from "react";
+import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
+import { Navigate, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -14,6 +14,7 @@ import { AI_ASSISTANT_ENABLED, NEIGHBORHOOD_INTEL_ENABLED } from "./config/site"
 const PendingApproval = lazy(() => import("./pages/PendingApproval"));
 const Login = lazy(() => import("./pages/Login"));
 const Signup = lazy(() => import("./pages/Signup"));
+const FinishApplication = lazy(() => import("./pages/FinishApplication"));
 const CheckEmail = lazy(() => import("./pages/CheckEmail"));
 const Legal = lazy(() => import("./pages/Legal"));
 const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
@@ -42,20 +43,25 @@ const CountryPage = lazy(() => import("./pages/CountryPage"));
 const CityPage = lazy(() => import("./pages/CityPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
-const queryClient = new QueryClient();
+interface AppProps {
+  queryClient: QueryClient;
+  /** The browser router, or a fixed-address router when pages are written at build time. */
+  router: (props: { basename: string; children: ReactNode }) => ReactNode;
+}
 
-const App = () => (
+const App = ({ queryClient, router: Router }: AppProps) => (
   <QueryClientProvider client={queryClient}>
     <AuthProvider>
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+        <Router basename={import.meta.env.BASE_URL.replace(/\/$/, "")}>
           <Suspense fallback={<div className="min-h-screen bg-background" />}>
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<Signup />} />
+              <Route path="/finish-application" element={<FinishApplication />} />
               <Route path="/check-email" element={<CheckEmail />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/reset-password" element={<ResetPassword />} />
@@ -96,7 +102,7 @@ const App = () => (
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
-        </BrowserRouter>
+        </Router>
       </TooltipProvider>
     </AuthProvider>
   </QueryClientProvider>

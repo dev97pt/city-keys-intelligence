@@ -2,7 +2,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 import { json } from "../_shared/member.ts";
 import { emailTeam } from "../_shared/email.ts";
 
-// Called by a database trigger when an applicant confirms their email. It needs no secret:
+// Called by a database trigger once an applicant has confirmed their email and accepted the terms. It needs no secret:
 // it only accepts an id, checks everything itself, and emails the team once per applicant.
 Deno.serve(async (req) => {
   try {
@@ -15,7 +15,7 @@ Deno.serve(async (req) => {
     const { data } = await admin.auth.admin.getUserById(user_id);
     const user = data?.user;
     const { data: profile } = await admin.from("profiles").select("full_name, status").eq("id", user_id).maybeSingle();
-    if (!user?.email || !user.email_confirmed_at || profile?.status !== "pending") return json({ success: true });
+    if (!user?.email || !user.email_confirmed_at || !user.user_metadata?.terms_version || profile?.status !== "pending") return json({ success: true });
 
     // The primary key makes this the one and only claim for this applicant.
     const { error: claimError } = await admin.from("application_notices").insert({ user_id });

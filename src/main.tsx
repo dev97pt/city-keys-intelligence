@@ -1,4 +1,6 @@
-import { createRoot } from "react-dom/client";
+import { hydrate, QueryClient } from "@tanstack/react-query";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
 import App from "./App.tsx";
 import "./index.css";
 
@@ -11,4 +13,19 @@ window.addEventListener("vite:preloadError", (event) => {
   window.location.reload();
 });
 
-createRoot(document.getElementById("root")!).render(<App />);
+const root = document.getElementById("root")!;
+const queryClient = new QueryClient();
+
+// Pages written at build time carry the data they were written with (see build/publicPages.ts).
+const data = document.getElementById("page-data")?.textContent;
+if (data) hydrate(queryClient, JSON.parse(data));
+
+const app = <App queryClient={queryClient} router={BrowserRouter} />;
+// The Portuguese legal texts share an address with the ready-made English ones, so they start fresh.
+const isReady = root.hasChildNodes() && !new URLSearchParams(window.location.search).has("lang");
+if (isReady) {
+  hydrateRoot(root, app);
+} else {
+  root.replaceChildren();
+  createRoot(root).render(app);
+}

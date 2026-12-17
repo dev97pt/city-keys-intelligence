@@ -9,6 +9,7 @@ A Keys to the City é uma iniciativa da Kings 'n Company, gerida por Caminhos Ob
 | Dados | Para que os usamos | Fundamento legal |
 | --- | --- | --- |
 | Nome, endereço de email e palavra-passe (guardada de forma protegida, que não conseguimos ler) | Criar a sua conta, analisar a sua candidatura e permitir o início de sessão | Diligências pré-contratuais a seu pedido e execução do contrato consigo |
+| Se continuar com a Google ou a Apple: o seu nome, endereço de email e (da Google) a ligação para a sua fotografia de perfil. Nunca vemos essa palavra-passe, e a Apple pode indicar-nos um endereço de reencaminhamento privado em vez do seu | Criar a sua conta e permitir o início de sessão sem outra palavra-passe | Diligências pré-contratuais a seu pedido e execução do contrato consigo |
 | Estado da candidatura e momento em que aceitou os nossos termos | Decidir sobre a adesão e geri-la | Diligências pré-contratuais a seu pedido e execução do contrato consigo |
 | Fase da mudança, objetivo principal, país e cidade pretendidos | Adaptar o seu painel | Execução do contrato consigo |
 | Fotografia de perfil (opcional) | Mostrar ao lado do seu nome | O nosso interesse legítimo numa comunidade acolhedora; a escolha de a adicionar é sua |
@@ -18,7 +19,7 @@ A Keys to the City é uma iniciativa da Kings 'n Company, gerida por Caminhos Ob
 | Mensagens que nos envia | Responder | O nosso interesse legítimo em responder-lhe |
 | Dados técnicos, como endereço IP, navegador e registos de pedidos | Prestar o serviço, mantê-lo seguro e resolver problemas | O nosso interesse legítimo num serviço seguro |
 
-Para se candidatar, tem de indicar o nome, o endereço de email e uma palavra-passe. Tudo o resto é opcional, mas algumas funcionalidades não funcionam sem esses dados.
+Para se candidatar, tem de indicar o nome e o endereço de email, e escolher uma palavra-passe ou continuar com a Google ou a Apple. Tudo o resto é opcional, mas algumas funcionalidades não funcionam sem esses dados.
 
 Não inclua informação sensível, como dados de saúde ou números de documentos de identificação, em publicações ou nas notas dos pedidos.
 
@@ -45,6 +46,7 @@ Não vendemos os seus dados pessoais nem os usamos para publicidade de terceiros
 | Resend | Envia as candidaturas e os pedidos de contacto com parceiros por email à nossa equipa |
 | Namecheap Private Email | A nossa caixa de correio e os emails de conta e de aprovação |
 | Google Fonts | Tipos de letra. O seu navegador envia o seu endereço IP à Google para os carregar |
+| Google e Apple | Início de sessão, apenas se optar por continuar com uma delas. Ficam a saber que usa a Keys to the City |
 | YouTube e Vimeo | Vídeos das aulas, quando uma aula os usa. Podem instalar os seus próprios cookies |
 
 Alguns prestadores estão sediados, ou podem tratar dados, em países fora do Espaço Económico Europeu, incluindo os Estados Unidos. A lei só o permite com garantias, como uma decisão de adequação da Comissão Europeia ou cláusulas contratuais-tipo. Escreva-nos para saber que garantia se aplica a cada prestador.
