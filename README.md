@@ -30,9 +30,10 @@ Set these in the Supabase dashboard under Edge Functions > Secrets.
 | Secret | Used by | Purpose |
 | --- | --- | --- |
 | `ANTHROPIC_API_KEY` | `ai-chat` | AI assistant (Claude) |
-| `RESEND_API_KEY` | `partner-enquiry` | Sends partner enquiries by email |
-| `ENQUIRY_FROM_EMAIL` | `partner-enquiry` | Sender. Currently `onboarding@resend.dev`, which only delivers to the Resend account owner. Other recipients need a verified domain |
-| `ENQUIRY_TO_EMAIL` | `partner-enquiry` | Optional. Defaults to `services@kingsncompany.com` |
+| `RESEND_API_KEY` | `partner-enquiry`, `application-received` | Emails the team about enquiries and new applications |
+| `ENQUIRY_FROM_EMAIL` | `partner-enquiry`, `application-received` | Sender. Currently `onboarding@resend.dev`, which only delivers to the Resend account owner. Other recipients need a verified domain |
+| `SMTP_PASSWORD` | `member-approved` | Password of the `services@kingsncompany.com` mailbox. Sends the approval email to new members |
+| `ENQUIRY_TO_EMAIL` | `partner-enquiry`, `application-received` | Optional. Defaults to `services@kingsncompany.com` |
 
 Enquiries are always saved and shown in Admin Panel > Partner Enquiries, even if email isn't set up.
 

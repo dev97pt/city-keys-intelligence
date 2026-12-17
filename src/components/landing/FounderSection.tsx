@@ -1,5 +1,5 @@
 import { TextReveal, FadeUp, LineReveal } from "./ScrollReveal";
-import founderImg from "@/assets/ismael-founder.png";
+import founderImg from "@/assets/ismael-founder.webp";
 
 export function FounderSection() {
   return (

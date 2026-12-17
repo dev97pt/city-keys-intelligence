@@ -1,15 +1,14 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { Users, DollarSign, MessageSquare, Calendar } from "lucide-react";
+import { Users, Clock, Handshake, MessageSquare } from "lucide-react";
 
 interface Stats {
   totalUsers: number;
-  totalBookings: number;
-  paidBookings: number;
+  pending: number;
+  enquiries: number;
   totalPosts: number;
   totalComments: number;
   recentUsers: { email: string | null; created_at: string }[];
-  recentBookings: { id: string; payment_status: string; booking_status: string; created_at: string }[];
 }
 
 export function AdminAnalytics() {
@@ -18,23 +17,21 @@ export function AdminAnalytics() {
 
   useEffect(() => {
     (async () => {
-      const [profiles, bookings, posts, comments] = await Promise.all([
+      const [profiles, pending, enquiries, posts, comments] = await Promise.all([
         supabase.from("profiles").select("email,created_at", { count: "exact" }).order("created_at", { ascending: false }).limit(10),
-        supabase.from("bookings").select("id,payment_status,booking_status,created_at", { count: "exact" }).order("created_at", { ascending: false }).limit(10),
+        supabase.from("profiles").select("id", { count: "exact", head: true }).eq("status", "pending"),
+        supabase.from("partner_enquiries").select("id", { count: "exact", head: true }),
         supabase.from("posts").select("id", { count: "exact" }),
         supabase.from("comments").select("id", { count: "exact" }),
       ]);
 
-      const paidCount = bookings.data?.filter((b) => b.payment_status === "paid").length ?? 0;
-
       setStats({
         totalUsers: profiles.count ?? 0,
-        totalBookings: bookings.count ?? 0,
-        paidBookings: paidCount,
+        pending: pending.count ?? 0,
+        enquiries: enquiries.count ?? 0,
         totalPosts: posts.count ?? 0,
         totalComments: comments.count ?? 0,
         recentUsers: profiles.data || [],
-        recentBookings: bookings.data || [],
       });
       setLoading(false);
     })();
@@ -52,8 +49,8 @@ export function AdminAnalytics() {
 
   const cards = [
     { label: "Total Members", value: stats.totalUsers, icon: Users, color: "text-primary" },
-    { label: "Total Bookings", value: stats.totalBookings, icon: Calendar, color: "text-blue-400" },
-    { label: "Paid Bookings", value: stats.paidBookings, icon: DollarSign, color: "text-green-400" },
+    { label: "Waiting for Approval", value: stats.pending, icon: Clock, color: "text-blue-400" },
+    { label: "Partner Enquiries", value: stats.enquiries, icon: Handshake, color: "text-green-400" },
     { label: "Community Posts", value: stats.totalPosts, icon: MessageSquare, color: "text-purple-400" },
   ];
 
@@ -97,51 +94,6 @@ export function AdminAnalytics() {
             </tbody>
           </table>
         </div>
-      </div>
-
-      {/* Recent Bookings */}
-      <div>
-        <h3 className="font-serif text-lg font-semibold text-foreground mb-4">Recent Bookings</h3>
-        {stats.recentBookings.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No bookings yet.</p>
-        ) : (
-          <div className="overflow-x-auto rounded-lg border border-border">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border bg-secondary/30">
-                  <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground">ID</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground">Payment</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground">Status</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground">Date</th>
-                </tr>
-              </thead>
-              <tbody>
-                {stats.recentBookings.map((b) => (
-                  <tr key={b.id} className="border-b border-border/50">
-                    <td className="px-4 py-3 font-mono text-xs text-foreground">{b.id.slice(0, 8)}…</td>
-                    <td className="px-4 py-3">
-                      <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-medium ${
-                        b.payment_status === "paid" ? "bg-green-400/10 text-green-400" : "bg-yellow-400/10 text-yellow-400"
-                      }`}>
-                        {b.payment_status}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3">
-                      <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-medium ${
-                        b.booking_status === "confirmed" ? "bg-green-400/10 text-green-400" : "bg-secondary text-muted-foreground"
-                      }`}>
-                        {b.booking_status}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 text-muted-foreground font-mono text-xs">
-                      {new Date(b.created_at).toLocaleDateString()}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
       </div>
 
       {/* Community Summary */}

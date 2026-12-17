@@ -1,7 +1,7 @@
 import { Outlet } from "react-router-dom";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { DashboardSidebar } from "@/components/dashboard/DashboardSidebar";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/components/AuthProvider";
 import { DashboardBreadcrumbs } from "@/components/dashboard/DashboardBreadcrumbs";
@@ -44,13 +44,15 @@ export default function DashboardLayout() {
       <SidebarProvider>
         <div className="min-h-screen flex w-full">
           <DashboardSidebar />
-          <div className="flex-1 flex flex-col">
+          <div className="flex min-w-0 flex-1 flex-col">
             <header className="h-14 flex items-center border-b border-border px-4">
               <SidebarTrigger className="text-muted-foreground" />
               <DashboardBreadcrumbs />
             </header>
             <main className="flex-1 p-6">
-              <Outlet />
+              <Suspense fallback={<div className="mx-auto mt-24 h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />}>
+                <Outlet />
+              </Suspense>
             </main>
           </div>
         </div>

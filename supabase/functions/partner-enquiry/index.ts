@@ -1,4 +1,5 @@
 import { corsHeaders, json, requireMember } from "../_shared/member.ts";
+import { emailTeam } from "../_shared/email.ts";
 
 // Keep these lists in step with src/config/partnerEnquiry.ts
 const PROFESSIONALS = ["Lawyer", "Accountant", "Architect", "Mortgage Broker", "Real Estate Agent", "Property Manager", "Contractor / Construction", "Other"];
@@ -7,38 +8,6 @@ const TIMELINES = ["As soon as possible", "Within the next 3 months", "Within th
 const DAILY_LIMIT = 5;
 
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
-const escapeHtml = (s: string) =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
-async function sendEmail(subject: string, rows: [string, string][], replyTo: string) {
-  const key = Deno.env.get("RESEND_API_KEY");
-  const from = Deno.env.get("ENQUIRY_FROM_EMAIL");
-  if (!key || !from) {
-    console.error("partner-enquiry: RESEND_API_KEY or ENQUIRY_FROM_EMAIL is not set; email not sent");
-    return false;
-  }
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from,
-        to: [Deno.env.get("ENQUIRY_TO_EMAIL") ?? "services@kingsncompany.com"],
-        reply_to: replyTo,
-        subject,
-        text: rows.map(([k, v]) => `${k}: ${v}`).join("\n\n"),
-        html: `<table cellpadding="8" style="font-family:sans-serif;font-size:14px">${rows
-          .map(([k, v]) => `<tr><td valign="top"><strong>${escapeHtml(k)}</strong></td><td>${escapeHtml(v).replace(/\n/g, "<br>")}</td></tr>`)
-          .join("")}</table>`,
-      }),
-    });
-    if (!res.ok) console.error("partner-enquiry: Resend error", res.status, await res.text());
-    return res.ok;
-  } catch (e) {
-    console.error("partner-enquiry: Resend request failed", e);
-    return false;
-  }
-}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
@@ -85,7 +54,7 @@ Deno.serve(async (req) => {
     if (insertError) throw insertError;
 
     const needed = professional === "Other" ? `Other: ${other}` : professional;
-    const sent = await sendEmail(`Partner enquiry: ${needed} (${fullName})`.replace(/[\r\n]+/g, " "), [
+    const sent = await emailTeam(`Partner enquiry: ${needed} (${fullName})`.replace(/[\r\n]+/g, " "), [
       ["Name", fullName],
       ["Email", user.email!],
       ["Phone", phone || "Not provided"],

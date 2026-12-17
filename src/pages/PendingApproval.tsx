@@ -35,7 +35,7 @@ export default function PendingApproval() {
           by our team. We carefully vet every member to maintain the quality of
           our community.
         </p>
-        <p className="mt-6 text-xs text-muted-foreground/70">
+        <p className="mt-6 text-xs text-muted-foreground">
           This usually takes 24–48 hours.
         </p>
         <Button

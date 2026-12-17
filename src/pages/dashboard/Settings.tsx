@@ -195,7 +195,8 @@ export default function Settings() {
                 <button
                   onClick={() => fileInputRef.current?.click()}
                   disabled={uploading}
-                  className="absolute inset-0 flex items-center justify-center rounded-full bg-black/50 opacity-0 transition-opacity group-hover:opacity-100"
+                  aria-label="Change profile photo"
+                  className="absolute inset-0 flex items-center justify-center rounded-full bg-black/50 opacity-0 transition-opacity focus-visible:opacity-100 group-hover:opacity-100"
                 >
                   <Camera className="h-5 w-5 text-white" />
                 </button>
