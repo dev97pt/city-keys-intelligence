@@ -31,7 +31,7 @@ export default function Signup() {
     } else {
       toast({
         title: "Check your email",
-        description: "We've sent you a confirmation link to verify your account.",
+        description: "Open the link we sent to confirm your address. We'll then review your application, usually within 24–48 hours.",
       });
     }
   };
@@ -42,8 +42,10 @@ export default function Signup() {
         <Link to="/" className="mb-8 block text-center font-serif text-2xl font-semibold text-foreground">
           Keys to the City
         </Link>
-        <h1 className="text-center font-serif text-3xl font-semibold text-foreground">Create your account</h1>
-        <p className="mt-2 text-center text-sm text-muted-foreground">Join the insider platform</p>
+        <h1 className="text-center font-serif text-3xl font-semibold text-foreground">Apply for membership</h1>
+        <p className="mt-2 text-balance text-center text-sm text-muted-foreground">
+          Create your account to apply. We review every application, usually within 24–48 hours.
+        </p>
 
         <form onSubmit={handleSignup} className="mt-8 space-y-4">
           <div>

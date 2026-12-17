@@ -2,7 +2,8 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
 interface TextRevealProps {
-  children: string;
+  /** One string, or one string per line. Lines share a single heading element. */
+  children: string | string[];
   className?: string;
   delay?: number;
   as?: "h1" | "h2" | "h3" | "p" | "span" | "div";
@@ -15,15 +16,25 @@ export function TextReveal({ children, className = "", delay = 0, as: Tag = "div
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
+  const lines = Array.isArray(children) ? children : [children];
+
   return (
-    <div ref={ref} className="overflow-hidden">
-      <motion.div
-        initial={{ y: "100%", opacity: 0 }}
-        animate={isInView ? { y: "0%", opacity: 1 } : { y: "100%", opacity: 0 }}
-        transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <Tag className={className}>{children}</Tag>
-      </motion.div>
+    <div ref={ref}>
+      <Tag className={className}>
+        {lines.map((line, i) => (
+          // The padding keeps descenders inside the clip; the negative margin cancels it in layout.
+          <span key={line} className="-mb-[0.2em] block overflow-hidden pb-[0.2em]">
+            <motion.span
+              className="block text-balance"
+              initial={{ y: "100%", opacity: 0 }}
+              animate={isInView ? { y: "0%", opacity: 1 } : { y: "100%", opacity: 0 }}
+              transition={{ duration: 0.8, delay: delay + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {line}{" "}
+            </motion.span>
+          </span>
+        ))}
+      </Tag>
     </div>
   );
 }

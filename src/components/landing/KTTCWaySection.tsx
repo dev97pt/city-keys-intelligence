@@ -1,6 +1,5 @@
 import { FadeUp, LineReveal } from "./ScrollReveal";
 import { X, ArrowRight, Check } from "lucide-react";
-import { motion } from "framer-motion";
 
 const columns = [
   {
@@ -27,7 +26,7 @@ const columns = [
     dotColor: "bg-primary",
     titleColor: "text-foreground",
     items: [
-      "Stop wasting time, money, and energy figuring it out alone. Get the vetted network, proven playbook, and insider access from day one.",
+      "Stop wasting time, money, and energy figuring it out alone. Get a vetted network, a clear roadmap, and a community on the same journey.",
     ],
     highlight: true,
   },
@@ -57,13 +56,11 @@ export function KTTCWaySection() { // updated
         <div className="grid gap-6 md:grid-cols-3">
           {columns.map((col, i) => (
             <FadeUp key={i} delay={i * 0.12}>
-              <motion.div
-                whileHover={{ scale: 1.05, zIndex: 10 }}
-                transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                className={`flex h-full flex-col rounded-xl p-8 cursor-pointer ${
+              <div
+                className={`flex h-full flex-col rounded-xl p-8 ${
                   col.highlight
                     ? "bg-primary text-primary-foreground"
-                    : "border border-border/30 bg-[hsl(220_30%_12%)]"
+                    : "border border-border/30 bg-panel"
                 }`}
               >
                 {/* Icon circle */}
@@ -110,7 +107,7 @@ export function KTTCWaySection() { // updated
                     </li>
                   ))}
                 </ul>
-              </motion.div>
+              </div>
             </FadeUp>
           ))}
         </div>
