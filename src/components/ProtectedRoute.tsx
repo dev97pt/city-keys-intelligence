@@ -34,6 +34,11 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
     return <Navigate to="/dashboard/admin" replace />;
   }
 
+  // Joined with Google or Apple and hasn't accepted the terms yet
+  if (!isAdmin && !user.user_metadata.terms_version) {
+    return <Navigate to="/finish-application" replace />;
+  }
+
   // Admin access always wins over profile approval status.
   if (!isAdmin && status !== "active") {
     return <Navigate to="/pending" replace />;

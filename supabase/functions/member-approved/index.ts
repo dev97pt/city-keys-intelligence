@@ -25,7 +25,7 @@ const html = (hello: string) => `<!DOCTYPE html>
 <tr><td style="background-color:#ffffff;padding:40px 32px;border-radius:0 0 8px 8px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:#33312c;">
 <h1 style="margin:0 0 16px;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:28px;line-height:1.25;font-weight:600;color:#0a0a0a;">Welcome to Keys to the City</h1>
 <p style="margin:0 0 12px;">${hello}</p>
-<p style="margin:0 0 12px;">Your membership application has been approved. You can now sign in with the email and password you chose when you applied.</p>
+<p style="margin:0 0 12px;">Your membership application has been approved. You can now sign in the same way you applied.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:28px 0;"><tr><td style="background-color:#0a0a0a;border-radius:6px;"><a href="${SITE_URL}/login" style="display:inline-block;padding:14px 28px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:16px;font-weight:600;color:#e7cc98;text-decoration:none;">Sign in to your account</a></td></tr></table>
 </td></tr>
 <tr><td align="center" style="padding:24px 32px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.6;color:#66625a;">Keys to the City, by Kings 'n Company<br>Questions? Email <a href="mailto:services@kingsncompany.com" style="color:#66625a;">services@kingsncompany.com</a></td></tr>
@@ -65,7 +65,7 @@ Deno.serve(async (req) => {
         from: { name: "Keys to the City", address: SMTP_USER },
         to: profile.email,
         subject: "Your Keys to the City membership is approved",
-        text: `${hello}\n\nYour membership application has been approved. You can now sign in with the email and password you chose when you applied.\n\n${SITE_URL}/login\n\nQuestions? Email services@kingsncompany.com`,
+        text: `${hello}\n\nYour membership application has been approved. You can now sign in the same way you applied.\n\n${SITE_URL}/login\n\nQuestions? Email services@kingsncompany.com`,
         html: html(escapeHtml(hello)),
       });
     } catch (e) {

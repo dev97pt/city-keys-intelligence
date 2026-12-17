@@ -1,16 +1,34 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { SocialSignIn } from "@/components/auth/SocialSignIn";
+import { useAuth } from "@/components/AuthProvider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
+
+/** Google and Apple send people back here, with the reason in the address if it didn't work. */
+function takeSignInError() {
+  const { hash, search, pathname } = window.location;
+  const params = [new URLSearchParams(search), new URLSearchParams(hash.slice(1))].find((p) => p.has("error"));
+  if (!params) return null;
+  window.history.replaceState(window.history.state, "", pathname);
+  return params.get("error") === "access_denied" ? "Sign-in was cancelled." : "Something went wrong. Please try again.";
+}
+
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { user } = useAuth();
+
+  useEffect(() => {
+    const description = takeSignInError();
+    if (description) toast({ variant: "destructive", title: "You're not signed in", description });
+  }, [toast]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,6 +48,8 @@ export default function Login() {
     }
   };
 
+  if (user) return <Navigate to="/dashboard" replace />;
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-6">
       <div className="w-full max-w-sm">
@@ -39,7 +59,9 @@ export default function Login() {
         <h1 className="text-center font-serif text-3xl font-semibold text-foreground">Welcome back</h1>
         <p className="mt-2 text-center text-sm text-muted-foreground">Sign in to your account</p>
 
-        <form onSubmit={handleLogin} className="mt-8 space-y-4">
+        <SocialSignIn />
+
+        <form onSubmit={handleLogin} className="mt-6 space-y-4">
           <div>
             <Label htmlFor="email">Email</Label>
             <Input

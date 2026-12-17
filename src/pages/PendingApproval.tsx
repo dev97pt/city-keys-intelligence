@@ -1,12 +1,12 @@
 import { useAuth } from "@/components/AuthProvider";
 import { Button } from "@/components/ui/button";
 import { Clock, LogOut } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { getDashboardRedirectPath, useUserAccess } from "@/hooks/useUserAccess";
 
 export default function PendingApproval() {
-  const { signOut } = useAuth();
+  const { user, signOut } = useAuth();
   const { isAdmin, status, loading } = useUserAccess();
   const navigate = useNavigate();
 
@@ -15,6 +15,9 @@ export default function PendingApproval() {
       navigate(getDashboardRedirectPath({ isAdmin, status }), { replace: true });
     }
   }, [isAdmin, loading, navigate, status]);
+
+  // /dashboard sends people who still have to accept the terms to the right page
+  if (user && !loading && !isAdmin && !user.user_metadata.terms_version) return <Navigate to="/dashboard" replace />;
 
   const handleSignOut = async () => {
     await signOut();

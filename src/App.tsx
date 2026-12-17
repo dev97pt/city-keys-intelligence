@@ -14,6 +14,7 @@ import { AI_ASSISTANT_ENABLED, NEIGHBORHOOD_INTEL_ENABLED } from "./config/site"
 const PendingApproval = lazy(() => import("./pages/PendingApproval"));
 const Login = lazy(() => import("./pages/Login"));
 const Signup = lazy(() => import("./pages/Signup"));
+const FinishApplication = lazy(() => import("./pages/FinishApplication"));
 const CheckEmail = lazy(() => import("./pages/CheckEmail"));
 const Legal = lazy(() => import("./pages/Legal"));
 const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
@@ -60,6 +61,7 @@ const App = ({ queryClient, router: Router }: AppProps) => (
               <Route path="/" element={<Index />} />
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<Signup />} />
+              <Route path="/finish-application" element={<FinishApplication />} />
               <Route path="/check-email" element={<CheckEmail />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/reset-password" element={<ResetPassword />} />
