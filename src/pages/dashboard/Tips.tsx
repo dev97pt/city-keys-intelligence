@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Lightbulb } from "lucide-react";
@@ -35,7 +37,12 @@ export default function Tips() {
       {isPending ? <PageSpinner /> : isError ? (
         <PageError text="Tips couldn't be loaded." onRetry={() => refetch()} />
       ) : tips.length === 0 ? (
-        <PageEmpty icon={Lightbulb} text="No tips yet. New ones will appear here." />
+        <PageEmpty
+          icon={Lightbulb}
+          text="No tips yet"
+          detail="New tips will appear here. Meanwhile, the City Papers cover the essentials for each city."
+          action={<Button asChild variant="outline"><Link to="/dashboard/city-papers">Read the City Papers</Link></Button>}
+        />
       ) : (
         <>
           {tags.length > 0 && (

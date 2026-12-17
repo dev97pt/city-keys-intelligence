@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MAIN_WEBSITE_URL } from "@/config/site";
+import { useAuth } from "@/components/AuthProvider";
 
 const navLinks = [
   { label: "The Challenge", id: "challenge" },
@@ -15,6 +16,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   const goToSection = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
@@ -66,12 +68,20 @@ export function Navbar() {
             Destinations
           </Link>
           <div className="flex items-center gap-3">
-            <Button asChild variant="outline" size="sm">
-              <Link to="/login">Log In</Link>
-            </Button>
-            <Button asChild size="sm">
-              <Link to="/signup">Apply Now</Link>
-            </Button>
+            {user ? (
+              <Button asChild size="sm">
+                <Link to="/dashboard">My dashboard</Link>
+              </Button>
+            ) : (
+              <>
+                <Button asChild variant="outline" size="sm">
+                  <Link to="/login">Log In</Link>
+                </Button>
+                <Button asChild size="sm">
+                  <Link to="/signup">Apply Now</Link>
+                </Button>
+              </>
+            )}
           </div>
         </div>
 
@@ -112,12 +122,20 @@ export function Navbar() {
             Destinations
           </Link>
           <div className="mt-4 flex flex-col gap-3">
-            <Button asChild variant="outline" className="h-11 w-full">
-              <Link to="/login">Log In</Link>
-            </Button>
-            <Button asChild className="h-11 w-full">
-              <Link to="/signup">Apply Now</Link>
-            </Button>
+            {user ? (
+              <Button asChild className="h-11 w-full">
+                <Link to="/dashboard">My dashboard</Link>
+              </Button>
+            ) : (
+              <>
+                <Button asChild variant="outline" className="h-11 w-full">
+                  <Link to="/login">Log In</Link>
+                </Button>
+                <Button asChild className="h-11 w-full">
+                  <Link to="/signup">Apply Now</Link>
+                </Button>
+              </>
+            )}
           </div>
         </div>
       )}

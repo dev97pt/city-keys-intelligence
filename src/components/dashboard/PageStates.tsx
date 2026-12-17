@@ -1,4 +1,4 @@
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 
 export function PageSpinner() {
@@ -9,11 +9,27 @@ export function PageSpinner() {
   );
 }
 
-export function PageEmpty({ icon: Icon, text }: { icon: ComponentType<{ className?: string }>; text: string }) {
+export function PageEmpty({
+  icon: Icon,
+  text,
+  detail,
+  action,
+}: {
+  icon: ComponentType<{ className?: string }>;
+  text: string;
+  /** A second line explaining what to do meanwhile. */
+  detail?: string;
+  /** A link or button to the next useful place. */
+  action?: ReactNode;
+}) {
   return (
-    <div className="mt-8 rounded-lg border border-border bg-card p-12 text-center">
-      <Icon className="mx-auto h-10 w-10 text-muted-foreground" />
-      <p className="mt-4 text-sm text-muted-foreground">{text}</p>
+    <div className="mt-8 rounded-xl border border-dashed border-border bg-card/50 px-6 py-14 text-center">
+      <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-primary/25 bg-primary/10">
+        <Icon className="h-5 w-5 text-primary" />
+      </span>
+      <p className="mt-4 font-serif text-lg text-foreground">{text}</p>
+      {detail && <p className="mx-auto mt-2 max-w-sm text-balance text-sm text-muted-foreground">{detail}</p>}
+      {action && <div className="mt-6">{action}</div>}
     </div>
   );
 }
