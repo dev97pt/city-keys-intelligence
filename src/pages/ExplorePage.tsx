@@ -19,7 +19,7 @@ export default function ExplorePage() {
   useEffect(() => {
     document.title = "Explore Investment Destinations | Keys to the City";
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Browse real estate investment destinations across Europe. City guides, neighborhood intelligence, and curated experiences by KTTC.");
+    if (meta) meta.setAttribute("content", "Browse real estate investment destinations across Europe. City guides, deal calculators and partner introductions by KTTC.");
 
     supabase.from("countries").select("*").eq("is_active", true).order("name").then(({ data }) => {
       setCountries(data || []);
@@ -51,7 +51,7 @@ export default function ExplorePage() {
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
             Discover the best countries and cities for real estate investment. 
-            Each destination comes with detailed city papers, neighborhood data, and local partner networks.
+            Each destination comes with detailed city papers and introductions to local partners.
           </p>
         </div>
       </section>

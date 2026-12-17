@@ -17,13 +17,13 @@ Onboarding records each member's stage (Researching, Moving in 6–12 months, Al
 
 The founder's published story says 80% of his clients are of African descent, and that he works from shared experience of moving and starting over.
 
-Secondary users: admins, who approve members and manage courses, city papers and neighborhoods.
+Secondary users: admins, who approve members, answer partner enquiries, and manage courses, city papers, templates and tips.
 
 ## Product Purpose
 
 Take internationals "From Arrival to Ownership": replace conflicting advice and expensive trial and error with a clear roadmap, real numbers, vetted professionals and a community on the same journey.
 
-In the app, member progress is tracked as: set up profile, research your city, shortlist neighborhoods, book a scouting trip. No business success metric has been defined.
+In the app, member progress is tracked as: set up profile, research your city, ask for a partner introduction. No business success metric has been defined.
 
 ## Positioning
 
@@ -33,24 +33,26 @@ One vetted membership combining guides, deal math, community, vetted professiona
 
 - **Access:** vetted membership (confirmed). People sign up, see "Application Under Review", and get in after manual approval, stated as usually 24–48 hours. Admins go to the admin panel; approved members go to the dashboard.
 - **Public:** landing page and `/explore` country and city pages, which lead to signup.
-- **Member:** dashboard, courses and webinars, City Papers, Neighborhood Intel (including a matching quiz), experiences, community, deal calculator, AI assistant, settings.
+- **Member:** dashboard, courses and webinars, City Papers, partner enquiry form, templates, tips, community, deal calculator, AI assistant, settings. Experiences links out to the Property Ownership Tours website.
 - **Admin:** admin panel and course management.
 - **Offline:** city experiences, private retreats and strategy sessions.
 
 ## Capabilities and Constraints
 
-- React, Vite, TypeScript, Tailwind and shadcn/ui; Supabase for auth, data and functions; Stripe for one-time experience payments. The project is connected to Lovable.
+- React, Vite, TypeScript, Tailwind and shadcn/ui; Supabase for auth, data and functions; Claude API for the assistant; Resend for partner enquiry emails. Hosted on Vercel. Stripe code exists but is not deployed.
 - Geographic focus is Portugal: Lisbon, Porto and Algarve. The data model supports more countries; inactive ones show as "Coming Soon".
 - The deal calculator and AI assistant give estimates and general guidance on property, tax and visas. Results depend on the user's assumptions.
-- **Not launched in the app:** Partner Directory, and Templates & Checklists. Both routes show a "Launching soon" page.
-- **Experiences:** Explorer (group), Builder (private) and Consultancy (one-on-one strategy session). Members see dates and book in the dashboard. An unused landing section, `HowItWorksSection.tsx`, lists Explorer at 3–4 days and €1,999 and Builder at 5–7 days and €4,500; these details are not published and need confirming.
+- **Partners:** members fill in an enquiry form; Ismael makes the introductions. There is no searchable directory.
+- **Templates and Tips:** live sections, filled by admins. The landing page marks them "Launching soon" until they have content.
+- **Neighborhood Intel:** switched off for now with `NEIGHBORHOOD_INTEL_ENABLED` in `src/config/site.ts`. Do not mention it in copy while it is off.
+- **Experiences:** Property Ownership Tours, private or group, in Portugal and Cabo Verde, booked at https://www.kingsncompany.com/POT. The unused `HowItWorksSection.tsx` still describes the older Explorer and Builder trips; do not reuse it.
 
-Terminology: City Papers, Neighborhood Intel, Experiences, Explorer, Builder, Deal Calculator.
+Terminology: City Papers, Property Ownership Tours, Partners, Templates, Tips, Deal Calculator.
 
 ### Open decisions
 
 - Membership price, and whether the retired "Navigator" offer name returns.
-- How partner services and discounts are delivered before the directory launches.
+- How partner services and discounts are delivered through introductions.
 
 ## Brand Commitments
 
@@ -64,7 +66,7 @@ Terminology: City Papers, Neighborhood Intel, Experiences, Explorer, Builder, De
 
 Confirmed and safe to reuse:
 
-- 50+ vetted professionals, and 10–20% off partner services. Do not imply the in-app directory is live.
+- 50+ vetted professionals, and 10–20% off partner services. Do not imply there is an in-app directory.
 
 Unverified; do not reuse or build on until confirmed:
 

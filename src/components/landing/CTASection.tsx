@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { TOURS_URL } from "@/config/site";
 import { TextReveal, FadeUp } from "./ScrollReveal";
-import { Compass, Plane } from "lucide-react";
+import { Compass, ExternalLink, Plane } from "lucide-react";
 
 export function CTASection() {
   return (
@@ -47,10 +48,12 @@ export function CTASection() {
               </div>
               <h3 className="font-serif text-2xl font-bold text-primary">See It in Person</h3>
               <p className="mt-3 flex-1 text-pretty text-sm text-muted-foreground leading-relaxed">
-                Join a group visit (Explorer), take a private retreat (Builder), or book a one-on-one strategy session (Consultancy).
+                Take a Property Ownership Tour of Portugal or Cabo Verde, privately or with a small group, and see homes before you decide.
               </p>
               <Button asChild size="lg" variant="outline" className="mt-6 border-primary bg-transparent text-primary hover:bg-primary/10 hover:text-primary">
-                <a href="mailto:contact@keystothecity.com?subject=Experiences">Email Us About Dates</a>
+                <a href={TOURS_URL} target="_blank" rel="noopener noreferrer">
+                  See Tours and Dates <ExternalLink aria-hidden /><span className="sr-only">(opens in a new tab)</span>
+                </a>
               </Button>
             </div>
           </div>

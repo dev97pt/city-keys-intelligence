@@ -1,0 +1,5 @@
+/** Property Ownership Tours, opened in a new tab wherever "Experiences" appears. */
+export const TOURS_URL = "https://www.kingsncompany.com/POT";
+
+/** Set to true to bring Neighborhood Intel back for members, admins and public city pages. */
+export const NEIGHBORHOOD_INTEL_ENABLED: boolean = false;

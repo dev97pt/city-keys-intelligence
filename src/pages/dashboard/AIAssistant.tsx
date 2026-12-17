@@ -4,17 +4,18 @@ import remarkGfm from "remark-gfm";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Send, Bot, User, Square, Copy, Check, RotateCcw, Calculator, MapPin } from "lucide-react";
+import { Send, Bot, User, Square, Copy, Check, RotateCcw, Calculator, Handshake, MapPin } from "lucide-react";
+import { NEIGHBORHOOD_INTEL_ENABLED } from "@/config/site";
+import { streamAiChat } from "@/lib/aiChat";
 
 type Msg = { role: "user" | "assistant"; content: string; error?: boolean };
 
-const AI_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-chat`;
 const STORAGE_KEY = "kttc-ai-chat";
 
 const suggestedQuestions = [
   "Where should I live in Lisbon?",
   "What taxes apply to foreigners in Portugal?",
-  "Best neighborhoods for investment?",
+  "Which professionals do I need to buy a home?",
   "How much does it cost to buy property?",
 ];
 
@@ -51,7 +52,8 @@ function ActionCards({ text }: { text: string }) {
   const t = text.toLowerCase();
   const cards = [];
   if (/€|price|yield|rent|mortgage|roi/.test(t)) cards.push({ to: "/dashboard/calculators", icon: Calculator, label: "Analyze in Deal Calculator" });
-  if (/neighbou?rhood|district|area/.test(t)) cards.push({ to: "/dashboard/neighborhood-intel", icon: MapPin, label: "Explore neighborhoods" });
+  if (/lawyer|accountant|solicitor|broker|architect|contractor/.test(t)) cards.push({ to: "/dashboard/partners", icon: Handshake, label: "Ask for an introduction" });
+  if (NEIGHBORHOOD_INTEL_ENABLED && /neighbou?rhood|district|area/.test(t)) cards.push({ to: "/dashboard/neighborhood-intel", icon: MapPin, label: "Explore neighborhoods" });
   if (!cards.length) return null;
   return (
     <div className="mt-3 flex flex-wrap gap-2">
@@ -97,7 +99,6 @@ export default function AIAssistant() {
     setIsLoading(true);
     const controller = new AbortController();
     abortRef.current = controller;
-    let assistantSoFar = "";
 
     const upsert = (content: string) =>
       setMessages((prev) => {
@@ -107,37 +108,7 @@ export default function AIAssistant() {
       });
 
     try {
-      const resp = await fetch(AI_URL, {
-        method: "POST",
-        signal: controller.signal,
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
-        body: JSON.stringify({ messages: allMessages.map(({ role, content }) => ({ role, content })) }),
-      });
-      if (!resp.ok || !resp.body) {
-        const errData = await resp.json().catch(() => ({}));
-        throw new Error(errData.error || "The assistant couldn't be reached.");
-      }
-      const reader = resp.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = "";
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-        let idx: number;
-        while ((idx = buffer.indexOf("\n")) !== -1) {
-          let line = buffer.slice(0, idx);
-          buffer = buffer.slice(idx + 1);
-          if (line.endsWith("\r")) line = line.slice(0, -1);
-          if (!line.startsWith("data: ")) continue;
-          const jsonStr = line.slice(6).trim();
-          if (jsonStr === "[DONE]") break;
-          try {
-            const content = JSON.parse(jsonStr).choices?.[0]?.delta?.content as string | undefined;
-            if (content) { assistantSoFar += content; upsert(assistantSoFar); }
-          } catch { buffer = line + "\n" + buffer; break; }
-        }
-      }
+      await streamAiChat(allMessages.map(({ role, content }) => ({ role, content })), upsert, controller.signal);
     } catch (err: any) {
       if (err.name !== "AbortError") {
         setMessages((prev) => [...prev, { role: "assistant", content: err.message, error: true }]);

@@ -1,13 +1,17 @@
-project_id = "xxfkhvmhzlayxzoxbors"
+project_id = "pfosviuwssonofetgxnd"
+
+# These functions check the caller themselves.
+[functions.ai-chat]
+verify_jwt = false
+
+[functions.partner-enquiry]
+verify_jwt = false
+
+[functions.delete-account]
+verify_jwt = false
 
 [functions.create-checkout]
 verify_jwt = false
 
 [functions.stripe-webhook]
-verify_jwt = false
-
-[functions.ai-chat]
-verify_jwt = false
-
-[functions.delete-account]
 verify_jwt = false

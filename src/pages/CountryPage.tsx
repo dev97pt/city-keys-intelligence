@@ -43,7 +43,7 @@ export default function CountryPage() {
     if (country) {
       document.title = `Invest in ${country.name} Real Estate | Keys to the City`;
       const meta = document.querySelector('meta[name="description"]');
-      if (meta) meta.setAttribute("content", `Discover real estate investment opportunities in ${country.name}. City guides, neighborhood intelligence, and curated experiences by KTTC.`);
+      if (meta) meta.setAttribute("content", `Discover real estate investment opportunities in ${country.name}. City guides, deal calculators and partner introductions by KTTC.`);
     }
   }, [country]);
 
@@ -96,7 +96,7 @@ export default function CountryPage() {
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
             Discover the best cities for real estate investment in {country.name}. 
-            Access neighborhood intelligence, city papers, and curated experiences 
+            Access city papers, deal calculators, and partner introductions
             designed for international investors.
           </p>
           <div className="mt-8 flex gap-4">
@@ -117,7 +117,7 @@ export default function CountryPage() {
             { label: "Cities Covered", value: cities.length.toString(), icon: Building2 },
             { label: "Currency", value: country.currency_code, icon: TrendingUp },
             { label: "City Papers", value: "Detailed", icon: MapPin },
-            { label: "Experiences", value: "Curated", icon: ArrowRight },
+            { label: "Partners", value: "Vetted", icon: ArrowRight },
           ].map((s) => (
             <div key={s.label} className="text-center">
               <s.icon className="mx-auto h-6 w-6 text-primary mb-3" />
@@ -176,8 +176,8 @@ export default function CountryPage() {
             Ready to invest in {country.name}?
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Join KTTC to access detailed city papers, neighborhood intelligence, 
-            deal calculators, and curated investment experiences.
+            Join KTTC to access detailed city papers, deal calculators,
+            and introductions to local professionals.
           </p>
           <Button asChild size="lg" className="mt-8 bg-primary text-primary-foreground">
             <Link to="/signup">Get Started</Link>

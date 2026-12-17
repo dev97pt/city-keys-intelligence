@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { TOURS_URL } from "@/config/site";
 
 export function Footer() {
   return (
@@ -15,16 +16,14 @@ export function Footer() {
           <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
             <li><a href="#platform" className="inline-block py-1 transition-colors hover:text-foreground">City Papers</a></li>
             <li><a href="#platform" className="inline-block py-1 transition-colors hover:text-foreground">Webinar Library</a></li>
-            <li><a href="#platform" className="inline-block py-1 transition-colors hover:text-foreground">Partner Directory</a></li>
+            <li><a href="#platform" className="inline-block py-1 transition-colors hover:text-foreground">Partner Introductions</a></li>
             <li><a href="#platform" className="inline-block py-1 transition-colors hover:text-foreground">Community</a></li>
           </ul>
         </div>
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Experiences</p>
           <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
-            <li><a href="#experiences" className="inline-block py-1 transition-colors hover:text-foreground">Explorer</a></li>
-            <li><a href="#experiences" className="inline-block py-1 transition-colors hover:text-foreground">Builder Retreat</a></li>
-            <li><a href="#experiences" className="inline-block py-1 transition-colors hover:text-foreground">Consultancy</a></li>
+            <li><a href={TOURS_URL} target="_blank" rel="noopener noreferrer" className="inline-block py-1 transition-colors hover:text-foreground">Property Ownership Tours</a></li>
           </ul>
         </div>
         <div>
