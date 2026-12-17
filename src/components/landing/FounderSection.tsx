@@ -19,7 +19,7 @@ export function FounderSection() {
               <LineReveal className="mt-6 w-24" delay={0.2} />
 
               <FadeUp delay={0.3}>
-                <div className="mt-8 space-y-4 text-sm text-muted-foreground leading-relaxed">
+                <div className="mt-8 max-w-prose space-y-4 text-pretty text-sm text-muted-foreground leading-relaxed">
                   <p>
                     I'm Ismael. Born in Portugal, raised in Guinea-Bissau, moved back at 12. I know what it's like to start over.
                   </p>
@@ -42,10 +42,13 @@ export function FounderSection() {
             {/* Image side */}
             <FadeUp delay={0.4}>
               <div className="flex flex-col items-center">
-                <div className="overflow-hidden rounded-xl border border-primary/20 bg-[hsl(220_30%_14%)]">
+                <div className="overflow-hidden rounded-xl border border-primary/20 bg-panel">
                   <img
                     src={founderImg}
                     alt="Ismael Gomes Queta — Founder of Keys to the City"
+                    width={1000}
+                    height={1358}
+                    loading="lazy"
                     className="h-auto w-full max-w-md object-cover"
                   />
                 </div>

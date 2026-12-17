@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 const navLinks = [
   { label: "The Challenge", id: "challenge" },
-  { label: "The KTTC Way", id: "kttc-way" },
+  { label: "The Keys Way", id: "kttc-way" },
   { label: "Platform", id: "platform" },
   { label: "About", id: "about" },
 ];
@@ -24,7 +24,8 @@ export function Navbar() {
     }
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
       window.history.replaceState(null, "", `#${id}`);
     }
   };
@@ -37,7 +38,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop */}
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-8 lg:flex">
           {navLinks.map((l) => (
             <a
               key={l.label}
@@ -52,29 +53,33 @@ export function Navbar() {
             to="/explore"
             className="text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
-            Explore
+            Destinations
           </Link>
-          <Link to="/login">
-            <Button variant="outline" size="sm" className="border-border text-foreground">
-              Log In
+          <div className="flex items-center gap-3">
+            <Button asChild variant="outline" size="sm">
+              <Link to="/login">Log In</Link>
             </Button>
-          </Link>
-          <Link to="/signup">
-            <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
-              Join Now
+            <Button asChild size="sm">
+              <Link to="/signup">Apply Now</Link>
             </Button>
-          </Link>
+          </div>
         </div>
 
         {/* Mobile toggle */}
-        <button className="md:hidden text-foreground" onClick={() => setOpen(!open)} aria-label="Toggle menu">
+        <button type="button"
+          className="-mr-2.5 flex h-11 w-11 items-center justify-center text-foreground lg:hidden"
+          onClick={() => setOpen(!open)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+        >
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
       {/* Mobile menu */}
       {open && (
-        <div className="border-t border-border bg-background px-6 pb-6 pt-4 md:hidden">
+        <div id="mobile-menu" className="border-t border-border bg-background px-6 pb-6 pt-4 lg:hidden">
           {navLinks.map((l) => (
             <a
               key={l.label}
@@ -90,15 +95,15 @@ export function Navbar() {
             className="block py-3 text-sm text-muted-foreground"
             onClick={() => setOpen(false)}
           >
-            Explore
+            Destinations
           </Link>
           <div className="mt-4 flex flex-col gap-3">
-            <Link to="/login">
-              <Button variant="outline" className="w-full border-border">Log In</Button>
-            </Link>
-            <Link to="/signup">
-              <Button className="w-full bg-primary text-primary-foreground">Join Now</Button>
-            </Link>
+            <Button asChild variant="outline" className="h-11 w-full">
+              <Link to="/login">Log In</Link>
+            </Button>
+            <Button asChild className="h-11 w-full">
+              <Link to="/signup">Apply Now</Link>
+            </Button>
           </div>
         </div>
       )}

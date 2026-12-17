@@ -12,6 +12,9 @@
     --card: 0 0% 7%;
     --card-foreground: 0 0% 95%;
 
+    /* Raised navy surface on marketing pages */
+    --panel: 220 30% 14%;
+
     --popover: 0 0% 7%;
     --popover-foreground: 0 0% 95%;
 

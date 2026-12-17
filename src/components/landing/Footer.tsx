@@ -12,27 +12,27 @@ export function Footer() {
         </div>
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Platform</p>
-          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-            <li><a href="#platform" className="hover:text-foreground transition-colors">City Papers</a></li>
-            <li><a href="#platform" className="hover:text-foreground transition-colors">Webinar Library</a></li>
-            <li><a href="#platform" className="hover:text-foreground transition-colors">Partner Directory</a></li>
-            <li><a href="#platform" className="hover:text-foreground transition-colors">Community</a></li>
+          <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
+            <li><a href="#platform" className="inline-block py-1 transition-colors hover:text-foreground">City Papers</a></li>
+            <li><a href="#platform" className="inline-block py-1 transition-colors hover:text-foreground">Webinar Library</a></li>
+            <li><a href="#platform" className="inline-block py-1 transition-colors hover:text-foreground">Partner Directory</a></li>
+            <li><a href="#platform" className="inline-block py-1 transition-colors hover:text-foreground">Community</a></li>
           </ul>
         </div>
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Experiences</p>
-          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-            <li><a href="#how-it-works" className="hover:text-foreground transition-colors">Explorer</a></li>
-            <li><a href="#how-it-works" className="hover:text-foreground transition-colors">Builder Retreat</a></li>
-            <li><a href="#how-it-works" className="hover:text-foreground transition-colors">Consultancy</a></li>
+          <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
+            <li><a href="#experiences" className="inline-block py-1 transition-colors hover:text-foreground">Explorer</a></li>
+            <li><a href="#experiences" className="inline-block py-1 transition-colors hover:text-foreground">Builder Retreat</a></li>
+            <li><a href="#experiences" className="inline-block py-1 transition-colors hover:text-foreground">Consultancy</a></li>
           </ul>
         </div>
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Company</p>
-          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-            <li><a href="#about" className="hover:text-foreground transition-colors">About</a></li>
-            <li><Link to="/login" className="hover:text-foreground transition-colors">Login</Link></li>
-            <li><a href="mailto:contact@keystothecity.com" className="hover:text-foreground transition-colors">Contact</a></li>
+          <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
+            <li><a href="#about" className="inline-block py-1 transition-colors hover:text-foreground">About</a></li>
+            <li><Link to="/login" className="inline-block py-1 transition-colors hover:text-foreground">Log In</Link></li>
+            <li><a href="mailto:contact@keystothecity.com" className="inline-block py-1 transition-colors hover:text-foreground">Contact</a></li>
           </ul>
         </div>
       </div>

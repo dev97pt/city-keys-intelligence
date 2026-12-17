@@ -8,19 +8,12 @@ export function ProblemSection() {
           as="h2"
           className="font-serif text-4xl font-semibold text-foreground sm:text-5xl"
         >
-          You've Made the Move.
-        </TextReveal>
-        <TextReveal
-          as="h2"
-          className="font-serif text-4xl font-semibold text-foreground sm:text-5xl"
-          delay={0.1}
-        >
-          Now What?
+          {["You've Decided on Portugal.", "Now What?"]}
         </TextReveal>
 
         <FadeUp delay={0.2}>
-          <p className="mx-auto mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-            You're settled in Portugal. NIF? Check. Bank account? Check. But the real moves — property, investment, building — still feel unclear.
+          <p className="mx-auto mt-6 max-w-2xl text-pretty text-muted-foreground leading-relaxed">
+            Maybe you're still planning the move. Maybe the NIF and bank account are already sorted. Either way, the big decisions about property, investment, and building still feel unclear.
           </p>
         </FadeUp>
       </div>
