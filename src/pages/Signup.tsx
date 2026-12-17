@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { appUrl } from "@/config/site";
+import { appUrl, TERMS_VERSION } from "@/config/site";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -22,7 +22,7 @@ export default function Signup() {
       email,
       password,
       options: {
-        data: { full_name: fullName },
+        data: { full_name: fullName, terms_version: TERMS_VERSION, terms_accepted_at: new Date().toISOString() },
         emailRedirectTo: appUrl(),
       },
     });
@@ -80,6 +80,20 @@ export default function Signup() {
               minLength={6}
               className="mt-1"
             />
+          </div>
+          <div className="flex items-start gap-3 pt-1">
+            <input
+              id="terms"
+              type="checkbox"
+              required
+              className="mt-0.5 h-5 w-5 shrink-0 accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            />
+            <label htmlFor="terms" className="text-sm leading-relaxed text-muted-foreground">
+              I'm 18 or over, I accept the{" "}
+              <Link to="/terms" target="_blank" className="text-primary underline underline-offset-4">terms</Link>
+              {" "}and I've read the{" "}
+              <Link to="/privacy" target="_blank" className="text-primary underline underline-offset-4">privacy policy</Link>.
+            </label>
           </div>
           <Button
             type="submit"

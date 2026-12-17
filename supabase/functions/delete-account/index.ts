@@ -39,6 +39,16 @@ Deno.serve(async (req) => {
 
     // Use service role to delete the user
     const adminClient = createClient(supabaseUrl, supabaseServiceKey);
+
+    // Deleting the account does not remove uploaded files, so delete the profile photos first.
+    const avatars = adminClient.storage.from("avatars");
+    const { data: photos, error: listError } = await avatars.list(user.id);
+    if (listError) throw listError;
+    if (photos?.length) {
+      const { error: photoError } = await avatars.remove(photos.map((p) => `${user.id}/${p.name}`));
+      if (photoError) throw photoError;
+    }
+
     const { error: deleteError } = await adminClient.auth.admin.deleteUser(user.id);
 
     if (deleteError) {

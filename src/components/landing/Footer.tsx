@@ -32,6 +32,8 @@ export function Footer() {
             <li><a href="#about" className="inline-block py-1 transition-colors hover:text-foreground">About</a></li>
             <li><Link to="/login" className="inline-block py-1 transition-colors hover:text-foreground">Log In</Link></li>
             <li><a href="mailto:contact@keystothecity.com" className="inline-block py-1 transition-colors hover:text-foreground">Contact</a></li>
+            <li><Link to="/privacy" className="inline-block py-1 transition-colors hover:text-foreground">Privacy Policy</Link></li>
+            <li><Link to="/terms" className="inline-block py-1 transition-colors hover:text-foreground">Terms</Link></li>
           </ul>
         </div>
       </div>

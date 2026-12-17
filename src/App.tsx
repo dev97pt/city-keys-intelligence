@@ -15,6 +15,7 @@ const PendingApproval = lazy(() => import("./pages/PendingApproval"));
 const Login = lazy(() => import("./pages/Login"));
 const Signup = lazy(() => import("./pages/Signup"));
 const CheckEmail = lazy(() => import("./pages/CheckEmail"));
+const Legal = lazy(() => import("./pages/Legal"));
 const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
 const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 const DashboardLayout = lazy(() => import("./components/dashboard/DashboardLayout"));
@@ -58,6 +59,8 @@ const App = () => (
               <Route path="/check-email" element={<CheckEmail />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/reset-password" element={<ResetPassword />} />
+              <Route path="/privacy" element={<Legal page="privacy" />} />
+              <Route path="/terms" element={<Legal page="terms" />} />
               <Route path="/explore" element={<ExplorePage />} />
               <Route path="/pending" element={<PendingApproval />} />
               <Route path="/explore/:slug" element={<CountryPage />} />
