@@ -7,6 +7,12 @@ verify_jwt = false
 [functions.partner-enquiry]
 verify_jwt = false
 
+[functions.application-received]
+verify_jwt = false
+
+[functions.member-approved]
+verify_jwt = false
+
 [functions.delete-account]
 verify_jwt = false
 

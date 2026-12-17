@@ -13,6 +13,7 @@ import AdminPartnerEnquiries from "@/components/admin/AdminPartnerEnquiries";
 import AdminTemplates from "@/components/admin/AdminTemplates";
 import AdminTips from "@/components/admin/AdminTips";
 import { NEIGHBORHOOD_INTEL_ENABLED } from "@/config/site";
+import { sendApprovalEmail } from "@/lib/approvalEmail";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -40,8 +41,8 @@ function PendingApprovals() {
     if (error) {
       toast({ variant: "destructive", title: "Error", description: error.message });
     } else {
-      toast({ title: status === "active" ? "User approved" : "User rejected" });
       fetch();
+      toast(status === "active" ? await sendApprovalEmail(id) : { title: "User rejected" });
     }
   };
 
@@ -108,10 +109,13 @@ function UserManagement() {
 
   useEffect(() => { fetchAll(); }, []);
 
-  const updateStatus = async (id: string, status: string) => {
+  const updateStatus = async (id: string, status: string, isApproval = false) => {
     const { error } = await supabase.from("profiles").update({ status } as any).eq("id", id);
     if (error) toast({ variant: "destructive", title: "Error", description: error.message });
-    else { toast({ title: `User status updated to ${status}` }); fetchAll(); }
+    else {
+      fetchAll();
+      toast(isApproval ? await sendApprovalEmail(id) : { title: `User status updated to ${status}` });
+    }
   };
 
   const toggleAdmin = async (userId: string) => {
@@ -226,7 +230,7 @@ function UserManagement() {
                     <td className="px-4 py-3">
                       <div className="flex gap-1">
                         {u.status === "pending" && (
-                          <Button variant="ghost" size="sm" className="h-7 text-xs text-emerald-400" onClick={() => updateStatus(u.id, "active")}>
+                          <Button variant="ghost" size="sm" className="h-7 text-xs text-emerald-400" onClick={() => updateStatus(u.id, "active", true)}>
                             <Check className="h-3 w-3 mr-1" /> Approve
                           </Button>
                         )}
