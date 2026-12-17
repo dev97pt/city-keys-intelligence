@@ -5,6 +5,9 @@ import {
   BookOpen,
   Users,
   Calculator,
+  ExternalLink,
+  Handshake,
+  Lightbulb,
   CheckSquare,
   MapPin,
   Compass,
@@ -29,21 +32,20 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
+import { AI_ASSISTANT_ENABLED, NEIGHBORHOOD_INTEL_ENABLED, TOURS_URL } from "@/config/site";
 
 const mainItems = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
   { title: "Courses & Webinars", url: "/dashboard/courses", icon: Video },
   { title: "City Papers", url: "/dashboard/city-papers", icon: FileText },
-  { title: "Neighborhood Intel", url: "/dashboard/neighborhood-intel", icon: MapPin },
-  { title: "Experiences", url: "/dashboard/experiences", icon: Compass },
+  ...(NEIGHBORHOOD_INTEL_ENABLED ? [{ title: "Neighborhood Intel", url: "/dashboard/neighborhood-intel", icon: MapPin }] : []),
+  { title: "Experiences", url: TOURS_URL, icon: Compass },
+  { title: "Partners", url: "/dashboard/partners", icon: Handshake },
+  { title: "Templates", url: "/dashboard/templates", icon: CheckSquare },
+  { title: "Tips", url: "/dashboard/tips", icon: Lightbulb },
   { title: "Community", url: "/dashboard/community", icon: Users },
   { title: "Deal Calculators", url: "/dashboard/calculators", icon: Calculator },
-  { title: "AI Assistant", url: "/dashboard/ai-assistant", icon: Bot },
-];
-
-const comingSoonItems = [
-  { title: "Partner Directory", url: "/dashboard/partners", icon: BookOpen },
-  { title: "Templates", url: "/dashboard/templates", icon: CheckSquare },
+  ...(AI_ASSISTANT_ENABLED ? [{ title: "AI Assistant", url: "/dashboard/ai-assistant", icon: Bot }] : []),
 ];
 
 export function DashboardSidebar() {
@@ -70,37 +72,29 @@ export function DashboardSidebar() {
               {mainItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild>
-                    <NavLink
-                      to={item.url}
-                      end={item.url === "/dashboard"}
-                      className="hover:bg-sidebar-accent"
-                      activeClassName="bg-sidebar-accent text-sidebar-primary font-medium"
-                    >
-                      <item.icon className="mr-2 h-4 w-4" />
-                      {!collapsed && <span>{item.title}</span>}
-                    </NavLink>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-
-        <SidebarGroup>
-          <SidebarGroupLabel>{!collapsed && "Coming Soon"}</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {comingSoonItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild>
-                    <NavLink
-                      to={item.url}
-                      className="opacity-50 cursor-not-allowed hover:bg-transparent"
-                      activeClassName=""
-                    >
-                      <item.icon className="mr-2 h-4 w-4" />
-                      {!collapsed && <span>{item.title}</span>}
-                    </NavLink>
+                    {item.url.startsWith("http") ? (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${item.title}: Property Ownership Tours (opens in a new tab)`}
+                        className="hover:bg-sidebar-accent"
+                      >
+                        <item.icon className="mr-2 h-4 w-4" />
+                        {!collapsed && <span>{item.title}</span>}
+                        {!collapsed && <ExternalLink className="ml-auto text-muted-foreground" />}
+                      </a>
+                    ) : (
+                      <NavLink
+                        to={item.url}
+                        end={item.url === "/dashboard"}
+                        className="hover:bg-sidebar-accent"
+                        activeClassName="bg-sidebar-accent text-sidebar-primary font-medium"
+                      >
+                        <item.icon className="mr-2 h-4 w-4" />
+                        {!collapsed && <span>{item.title}</span>}
+                      </NavLink>
+                    )}
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}

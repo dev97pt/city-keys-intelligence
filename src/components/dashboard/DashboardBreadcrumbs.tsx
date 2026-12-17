@@ -9,7 +9,7 @@ const LABELS: Record<string, string> = {
   experiences: "Experiences", community: "Community", calculators: "Deal Calculator",
   "ai-assistant": "AI Assistant", admin: "Admin", courses: "Courses", lesson: "Lesson",
   "learning-paths": "Learning Paths", "admin-courses": "Course Admin", partners: "Partners",
-  templates: "Templates", settings: "Settings",
+  templates: "Templates", tips: "Tips", settings: "Settings",
 };
 
 export function DashboardBreadcrumbs() {

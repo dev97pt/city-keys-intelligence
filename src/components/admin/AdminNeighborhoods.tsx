@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { streamAiChat } from "@/lib/aiChat";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -207,20 +208,14 @@ export default function AdminNeighborhoods() {
     if (!editItem?.name) return;
     setGeneratingStory(true);
     try {
-      const { data, error } = await supabase.functions.invoke("ai-chat", {
-        body: {
-          messages: [{
-            role: "user",
-            content: `Write a compelling, conversational neighborhood story for "${editItem.name}" in ${editItem.city}, ${editItem.region}, Portugal. 
+      const story = await streamAiChat([{
+        role: "user",
+        content: `Write a compelling, conversational neighborhood story for "${editItem.name}" in ${editItem.city}, ${editItem.region}, Portugal. 
 Include: what makes this area special, the vibe, lifestyle, investment potential. 
 Data: Price/m² ${editItem.price_per_m2 || "N/A"}, Yield ${editItem.yield || "N/A"}%, Safety ${editItem.safety_score || "N/A"}/10, Lifestyle ${editItem.lifestyle_score || "N/A"}/10.
 Vibe: ${editItem.vibe || "N/A"}.
-Keep it 150-200 words, warm, insightful tone. No headers or bullet points.`
-          }]
-        },
-      });
-      if (error) throw error;
-      const story = data?.choices?.[0]?.message?.content || data?.message || "";
+Keep it 150-200 words, warm, insightful tone. No headers or bullet points.`,
+      }], () => {});
       setEditDetails((prev) => ({ ...prev, ai_story: story }));
       toast.success("Story generated!");
     } catch (e: any) {

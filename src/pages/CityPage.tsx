@@ -5,6 +5,7 @@ import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { MapPin, ArrowLeft, TrendingUp, Shield, Train, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { NEIGHBORHOOD_INTEL_ENABLED } from "@/config/site";
 
 interface NeighborhoodStat {
   id: string;
@@ -33,8 +34,10 @@ export default function CityPage() {
       const { data: ci } = await supabase.from("cities").select("id,name,slug,description").eq("slug", citySlug).eq("country_id", co.id).single();
       if (!ci) { setLoading(false); return; }
       setCity(ci);
-      const { data: ns } = await supabase.from("neighborhood_stats").select("*").eq("city_id", ci.id).order("name");
-      setNeighborhoods(ns || []);
+      if (NEIGHBORHOOD_INTEL_ENABLED) {
+        const { data: ns } = await supabase.from("neighborhood_stats").select("*").eq("city_id", ci.id).order("name");
+        setNeighborhoods(ns || []);
+      }
       setLoading(false);
     })();
   }, [countrySlug, citySlug]);
@@ -43,7 +46,7 @@ export default function CityPage() {
     if (city && country) {
       document.title = `${city.name}, ${country.name} – Real Estate Investment Guide | KTTC`;
       const meta = document.querySelector('meta[name="description"]');
-      if (meta) meta.setAttribute("content", `Investment guide for ${city.name}, ${country.name}. Neighborhood data, rental yields, safety scores, and lifestyle ratings.`);
+      if (meta) meta.setAttribute("content", `Investment guide for ${city.name}, ${country.name}. City papers, deal calculators and partner introductions.`);
     }
   }, [city, country]);
 
@@ -108,7 +111,7 @@ export default function CityPage() {
 
           <div className="mt-8 flex gap-4">
             <Button asChild className="bg-primary text-primary-foreground">
-              <Link to="/signup">Access Full Intel</Link>
+              <Link to="/signup">Apply for Membership</Link>
             </Button>
             <Button variant="outline" asChild>
               <Link to={`/explore/${country.slug}`}>
@@ -122,6 +125,7 @@ export default function CityPage() {
       {/* Neighborhood Intel Preview */}
       <section className="border-t border-border py-20">
         <div className="mx-auto max-w-6xl px-6">
+          {NEIGHBORHOOD_INTEL_ENABLED && <>
           <h2 className="font-serif text-3xl font-semibold text-foreground mb-2">
             Neighborhood Intelligence
           </h2>
@@ -177,9 +181,11 @@ export default function CityPage() {
             </div>
           )}
 
+          </>}
+
           <div className="mt-8 rounded-xl border border-primary/20 bg-primary/5 p-6 text-center">
             <p className="text-foreground font-medium">
-              Want full access to neighborhood data, city papers, and deal calculators?
+              Want full access to city papers, deal calculators, and partner introductions?
             </p>
             <Button asChild size="sm" className="mt-4 bg-primary text-primary-foreground">
               <Link to="/signup">Join KTTC</Link>

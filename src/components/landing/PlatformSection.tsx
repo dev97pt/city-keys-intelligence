@@ -1,14 +1,16 @@
-import { FileText, Video, Users, Calculator, CheckSquare, MapPin, Percent, BookOpen } from "lucide-react";
+import { FileText, Video, Users, Calculator, CheckSquare, MapPin, Percent, Handshake, Lightbulb, type LucideIcon } from "lucide-react";
+import { NEIGHBORHOOD_INTEL_ENABLED } from "@/config/site";
 import { TextReveal, FadeUp } from "./ScrollReveal";
 
-const features = [
+const features: { icon: LucideIcon; title: string; desc: string; soon?: boolean }[] = [
   { icon: FileText, title: "City Papers", desc: "Step-by-step guides for Lisbon, Porto, and Algarve. First 90 days, neighborhood deep-dives, integration essentials." },
   { icon: Video, title: "Webinar Library", desc: "On-demand webinars on NIF setup, tax residency, property buying, market analysis, renovation costs, and more." },
-  { icon: BookOpen, title: "Partner Directory", soon: true, desc: "Search our network of 50+ vetted professionals: lawyers, accountants, brokers, agents, movers, language schools." },
+  { icon: Handshake, title: "Partner Introductions", desc: "Tell us who you need and we introduce you to someone from our network of 50+ vetted professionals." },
   { icon: Users, title: "Community", desc: "Monthly calls, WhatsApp groups, networking events. Connect with other internationals building abroad." },
   { icon: Calculator, title: "Deal Calculators", desc: "Estimate the full cost of a property: purchase taxes, renovation, and running costs, plus yield and cash flow." },
   { icon: CheckSquare, title: "Templates & Checklists", soon: true, desc: "Moving checklists, document templates, negotiation scripts, renovation budgets." },
-  { icon: MapPin, title: "Neighborhood Intel", desc: "Insider info on where to live: price trends, lifestyle fit, transport, schools." },
+  { icon: Lightbulb, title: "Tips", soon: true, desc: "Short, practical advice on housing, transport, paperwork, money, and daily life." },
+  ...(NEIGHBORHOOD_INTEL_ENABLED ? [{ icon: MapPin, title: "Neighborhood Intel", desc: "Insider info on where to live: price trends, lifestyle fit, transport, schools." }] : []),
   { icon: Percent, title: "Exclusive Discounts", desc: "Save 10–20% on partner services. Language courses, legal fees, moving." },
 ];
 

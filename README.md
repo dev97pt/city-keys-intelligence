@@ -1,73 +1,43 @@
-# Welcome to your Lovable project
+# Keys to the City (KTTC)
 
-## Project info
+Membership platform for internationals building a life in Portugal.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+Vite, React, TypeScript, Tailwind and shadcn/ui on the front end. Supabase for accounts, data, files and functions. Hosted on Vercel.
 
-## How can I edit this code?
+## Run it locally
 
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Needs Node.js 22 or later.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm ci
+npm run dev     # http://localhost:8080
+npm test
+npm run build
 ```
 
-**Edit a file directly in GitHub**
+`.env` holds the Supabase URL and publishable key. Both are public values. Never put secret keys in it.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Deploy
 
-**Use GitHub Codespaces**
+- **Website:** Vercel publishes every push to `main`. Other branches get a preview link.
+- **Database:** `supabase link --project-ref pfosviuwssonofetgxnd`, then `supabase db push --remote`.
+- **Functions:** `supabase functions deploy <name> --use-api --remote`
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Function secrets
 
-## What technologies are used for this project?
+Set these in the Supabase dashboard under Edge Functions > Secrets.
 
-This project is built with:
+| Secret | Used by | Purpose |
+| --- | --- | --- |
+| `ANTHROPIC_API_KEY` | `ai-chat` | AI assistant (Claude) |
+| `RESEND_API_KEY` | `partner-enquiry` | Sends partner enquiries by email |
+| `ENQUIRY_FROM_EMAIL` | `partner-enquiry` | Sender. Currently `onboarding@resend.dev`, which only delivers to the Resend account owner. Other recipients need a verified domain |
+| `ENQUIRY_TO_EMAIL` | `partner-enquiry` | Optional. Defaults to `services@kingsncompany.com` |
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Enquiries are always saved and shown in Admin Panel > Partner Enquiries, even if email isn't set up.
 
-## How can I deploy this project?
+`create-checkout` and `stripe-webhook` are not deployed. Before using them, make the webhook verify Stripe's signature and add course support to checkout.
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+## Switches
 
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+`src/config/site.ts` holds the Property Ownership Tours link and `NEIGHBORHOOD_INTEL_ENABLED`. Set it to `true` to bring Neighborhood Intel back everywhere. `AI_ASSISTANT_ENABLED` does the same for the AI assistant; set `ANTHROPIC_API_KEY` first.

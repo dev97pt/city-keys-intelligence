@@ -197,7 +197,7 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
 
         {current.type === "complete" && (
           <div className="mt-6 space-y-3">
-            {["City Papers for your target city", "Neighborhood Investment Map", "Property Deal Calculator"].map((r) => (
+            {["City Papers for your target city", "Introductions to professionals", "Property Deal Calculator"].map((r) => (
               <div key={r} className="flex items-center gap-3 rounded-lg border border-border/50 bg-secondary/30 px-4 py-3 text-sm text-muted-foreground">
                 <Check className="h-4 w-4 text-primary shrink-0" />
                 {r}
