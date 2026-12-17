@@ -2,7 +2,7 @@ Esta política explica que dados pessoais a Keys to the City recolhe, porquê, q
 
 ## 1. Quem é responsável pelos seus dados
 
-A Keys to the City é uma iniciativa da Kings 'n Company, gerida por Caminhos Obstinados LDA, 1000-100 Lisboa, Portugal, NIPC 517316340, licença de mediação imobiliária AMI 21908. Somos o responsável pelo tratamento dos dados. Para qualquer questão ou pedido sobre privacidade, escreva para [services@kingsncompany.com](mailto:services@kingsncompany.com).
+A Keys to the City é uma iniciativa da Kings 'n Company, gerida por Caminhos Obstinados - Unipessoal Lda, Rua Luís de Camões, N.º 106 E, 1.º Dto, 1300-360 Lisboa, Portugal, NIPC 517316340, licença de mediação imobiliária AMI 21908. Somos o responsável pelo tratamento dos dados. Para qualquer questão ou pedido sobre privacidade, escreva para [services@kingsncompany.com](mailto:services@kingsncompany.com).
 
 ## 2. Que dados recolhemos e porquê
 

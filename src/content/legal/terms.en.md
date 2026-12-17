@@ -1,4 +1,4 @@
-These terms are the agreement between you and Caminhos Obstinados LDA, 1000-100 Lisboa, Portugal, tax number (NIPC) 517316340, real estate licence AMI 21908, which runs Keys to the City as a Kings 'n Company initiative. By applying for membership, you accept them. Our [privacy policy](/privacy) explains how we use your data.
+These terms are the agreement between you and Caminhos Obstinados - Unipessoal Lda, Rua Luís de Camões, N.º 106 E, 1.º Dto, 1300-360 Lisboa, Portugal, tax number (NIPC) 517316340, real estate licence AMI 21908, which runs Keys to the City as a Kings 'n Company initiative. By applying for membership, you accept them. Our [privacy policy](/privacy) explains how we use your data.
 
 ## 1. Applying for membership
 

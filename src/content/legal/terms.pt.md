@@ -1,4 +1,4 @@
-Estes termos são o acordo entre si e Caminhos Obstinados LDA, 1000-100 Lisboa, Portugal, NIPC 517316340, licença de mediação imobiliária AMI 21908, que gere a Keys to the City como uma iniciativa da Kings 'n Company. Ao candidatar-se a membro, aceita estes termos. A nossa [política de privacidade](/privacy?lang=pt) explica como usamos os seus dados.
+Estes termos são o acordo entre si e Caminhos Obstinados - Unipessoal Lda, Rua Luís de Camões, N.º 106 E, 1.º Dto, 1300-360 Lisboa, Portugal, NIPC 517316340, licença de mediação imobiliária AMI 21908, que gere a Keys to the City como uma iniciativa da Kings 'n Company. Ao candidatar-se a membro, aceita estes termos. A nossa [política de privacidade](/privacy?lang=pt) explica como usamos os seus dados.
 
 ## 1. Candidatura a membro
 

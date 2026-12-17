@@ -2,7 +2,7 @@ This policy explains what personal data Keys to the City collects, why, who rece
 
 ## 1. Who is responsible for your data
 
-Keys to the City is a Kings 'n Company initiative, run by Caminhos Obstinados LDA, 1000-100 Lisboa, Portugal, tax number (NIPC) 517316340, real estate licence AMI 21908. We are the data controller. For any privacy question or request, email [services@kingsncompany.com](mailto:services@kingsncompany.com).
+Keys to the City is a Kings 'n Company initiative, run by Caminhos Obstinados - Unipessoal Lda, Rua Luís de Camões, N.º 106 E, 1.º Dto, 1300-360 Lisboa, Portugal, tax number (NIPC) 517316340, real estate licence AMI 21908. We are the data controller. For any privacy question or request, email [services@kingsncompany.com](mailto:services@kingsncompany.com).
 
 ## 2. What we collect and why
 
