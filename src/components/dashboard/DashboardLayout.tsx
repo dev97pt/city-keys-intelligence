@@ -5,10 +5,12 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/components/AuthProvider";
 import { DashboardBreadcrumbs } from "@/components/dashboard/DashboardBreadcrumbs";
+import { useUserAccess } from "@/hooks/useUserAccess";
 import { OnboardingModal } from "@/components/onboarding/OnboardingModal";
 
 export default function DashboardLayout() {
   const { user } = useAuth();
+  const { isAdmin, status } = useUserAccess();
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [checkingOnboarding, setCheckingOnboarding] = useState(true);
 
@@ -37,7 +39,8 @@ export default function DashboardLayout() {
 
   return (
     <>
-      {showOnboarding && <OnboardingModal onComplete={() => setShowOnboarding(false)} />}
+      {/* status is null until access is known, so admins never see the questions flash up */}
+      {showOnboarding && status !== null && !isAdmin && <OnboardingModal onComplete={() => setShowOnboarding(false)} />}
       <SidebarProvider>
         <div className="min-h-screen flex w-full">
           <DashboardSidebar />
