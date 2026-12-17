@@ -37,7 +37,7 @@ export function Footer() {
       </div>
       <div className="mx-auto mt-10 max-w-6xl border-t border-border/30 pt-6">
         <p className="text-xs text-muted-foreground text-center">
-          © 2026 Keys to the City. A Kings & Company initiative.
+          © 2026 Keys to the City. A Kings 'n Company initiative.
         </p>
       </div>
     </footer>

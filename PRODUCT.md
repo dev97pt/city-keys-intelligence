@@ -57,7 +57,7 @@ Terminology: City Papers, Property Ownership Tours, Partners, Templates, Tips, D
 
 ## Brand Commitments
 
-- Name: **Keys to the City**, shortened to **KTTC**. "A Kings & Company initiative."
+- Name: **Keys to the City**, shortened to **KTTC**. "A Kings 'n Company initiative."
 - Founder and public voice: Ismael Gomes Queta, also credited as Ismael GQ.
 - Tagline in use: "From Arrival to Ownership".
 - Voice in existing copy: direct, candid, first-person when the founder speaks. Example: "I'd rather crush your dreams now than watch you lose 100K later."

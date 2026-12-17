@@ -1,7 +1,7 @@
 export const escapeHtml = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/** Emails the Kings & Company team through Resend. Returns false if it could not be sent. */
+/** Emails the Kings 'n Company team through Resend. Returns false if it could not be sent. */
 export async function emailTeam(subject: string, rows: [string, string][], replyTo: string) {
   const key = Deno.env.get("RESEND_API_KEY");
   const from = Deno.env.get("ENQUIRY_FROM_EMAIL");

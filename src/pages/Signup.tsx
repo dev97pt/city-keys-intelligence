@@ -29,10 +29,7 @@ export default function Signup() {
     if (error) {
       toast({ variant: "destructive", title: "Signup failed", description: error.message });
     } else {
-      toast({
-        title: "Check your email",
-        description: "Open the link we sent to confirm your address. We'll then review your application, usually within 24–48 hours.",
-      });
+      navigate("/check-email", { state: { email } });
     }
   };
 

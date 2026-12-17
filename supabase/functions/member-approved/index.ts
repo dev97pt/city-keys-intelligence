@@ -28,7 +28,7 @@ const html = (hello: string) => `<!DOCTYPE html>
 <p style="margin:0 0 12px;">Your membership application has been approved. You can now sign in with the email and password you chose when you applied.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:28px 0;"><tr><td style="background-color:#0a0a0a;border-radius:6px;"><a href="${SITE_URL}/login" style="display:inline-block;padding:14px 28px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:16px;font-weight:600;color:#e7cc98;text-decoration:none;">Sign in to your account</a></td></tr></table>
 </td></tr>
-<tr><td align="center" style="padding:24px 32px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.6;color:#66625a;">Keys to the City, by Kings &amp; Company<br>Questions? Email <a href="mailto:services@kingsncompany.com" style="color:#66625a;">services@kingsncompany.com</a></td></tr>
+<tr><td align="center" style="padding:24px 32px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.6;color:#66625a;">Keys to the City, by Kings 'n Company<br>Questions? Email <a href="mailto:services@kingsncompany.com" style="color:#66625a;">services@kingsncompany.com</a></td></tr>
 </table>
 </td></tr>
 </table>
