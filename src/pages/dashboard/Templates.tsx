@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Download, ExternalLink, FileText, Loader2 } from "lucide-react";
@@ -41,7 +42,12 @@ export default function Templates() {
       {isPending ? <PageSpinner /> : isError ? (
         <PageError text="Templates couldn't be loaded." onRetry={() => refetch()} />
       ) : templates.length === 0 ? (
-        <PageEmpty icon={FileText} text="No templates yet. New ones will appear here." />
+        <PageEmpty
+          icon={FileText}
+          text="No templates yet"
+          detail="New templates will appear here. If you need a document now, we can introduce you to a professional."
+          action={<Button asChild variant="outline"><Link to="/dashboard/partners">Ask for an introduction</Link></Button>}
+        />
       ) : (
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {templates.map((t) => (

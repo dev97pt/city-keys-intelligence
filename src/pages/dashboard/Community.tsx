@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { Heart, MessageCircle, Send, Plus, Pencil, Trash2, Check, X, MoreVertical } from "lucide-react";
+import { Heart, MessageCircle, Send, Plus, Pencil, Trash2, Check, X, MoreVertical, Users } from "lucide-react";
+import { PageEmpty } from "@/components/dashboard/PageStates";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import {
   AlertDialog,
@@ -366,9 +367,16 @@ export default function Community() {
             <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
           </div>
         ) : posts.length === 0 ? (
-          <div className="rounded-lg border border-border bg-card p-12 text-center">
-            <p className="text-sm text-muted-foreground">No posts yet. Be the first!</p>
-          </div>
+          <PageEmpty
+            icon={Users}
+            text="No posts here yet"
+            detail="Ask a question or share what you've learned. Other members are on the same journey."
+            action={
+              <Button variant="outline" onClick={() => setDialogOpen(true)}>
+                <Plus className="mr-2 h-4 w-4" /> Write the first post
+              </Button>
+            }
+          />
         ) : (
           posts.map((post) => {
             const liked = post.likes.some((l) => l.user_id === user?.id);

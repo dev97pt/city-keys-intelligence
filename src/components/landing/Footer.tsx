@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 import { TOURS_URL } from "@/config/site";
+import { useAuth } from "@/components/AuthProvider";
 
 export function Footer() {
+  const { user } = useAuth();
   return (
     <footer className="border-t border-border/50 px-6 py-12">
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-4">
@@ -30,7 +32,7 @@ export function Footer() {
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Company</p>
           <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
             <li><a href="#about" className="inline-block py-1 transition-colors hover:text-foreground">About</a></li>
-            <li><Link to="/login" className="inline-block py-1 transition-colors hover:text-foreground">Log In</Link></li>
+            <li><Link to={user ? "/dashboard" : "/login"} className="inline-block py-1 transition-colors hover:text-foreground">{user ? "My dashboard" : "Log In"}</Link></li>
             <li><a href="mailto:contact@keystothecity.com" className="inline-block py-1 transition-colors hover:text-foreground">Contact</a></li>
             <li><Link to="/privacy" className="inline-block py-1 transition-colors hover:text-foreground">Privacy Policy</Link></li>
             <li><Link to="/terms" className="inline-block py-1 transition-colors hover:text-foreground">Terms</Link></li>

@@ -7,7 +7,7 @@ import { Fragment } from "react";
 const LABELS: Record<string, string> = {
   dashboard: "Dashboard", "city-papers": "City Papers", "neighborhood-intel": "Neighborhoods",
   experiences: "Experiences", community: "Community", calculators: "Deal Calculator",
-  "ai-assistant": "AI Assistant", admin: "Admin", courses: "Courses", lesson: "Lesson",
+  "ai-assistant": "AI Assistant", admin: "Admin", courses: "Courses & Webinars", lesson: "Lesson",
   "learning-paths": "Learning Paths", "admin-courses": "Course Admin", partners: "Partners",
   templates: "Templates", tips: "Tips", settings: "Settings",
 };
@@ -26,7 +26,7 @@ export function DashboardBreadcrumbs() {
   });
 
   return (
-    <Breadcrumb className="ml-3 min-w-0">
+    <Breadcrumb className="ml-1 min-w-0">
       <BreadcrumbList className="flex-nowrap overflow-hidden">
         {crumbs.map((c, i) => (
           <Fragment key={c.href}>
