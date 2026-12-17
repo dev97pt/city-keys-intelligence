@@ -12,3 +12,6 @@ export const appUrl = (path = "") => `${window.location.origin}${import.meta.env
 
 /** Date the current privacy policy and terms took effect. Change it when either text in src/content/legal changes. */
 export const TERMS_VERSION = "2026-12-17";
+
+/** The Kings 'n Company website, which this app is part of. */
+export const MAIN_WEBSITE_URL = "https://www.kingsncompany.com/";

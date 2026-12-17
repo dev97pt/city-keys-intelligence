@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { ArrowLeft, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { MAIN_WEBSITE_URL } from "@/config/site";
 
 const navLinks = [
   { label: "The Challenge", id: "challenge" },
@@ -33,12 +34,21 @@ export function Navbar() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-        <Link to="/" className="font-serif text-xl font-semibold text-foreground">
-          Keys to the City
-        </Link>
+        <div className="flex items-center gap-5">
+          <Link to="/" className="whitespace-nowrap font-serif text-xl font-semibold text-foreground">
+            Keys to the City
+          </Link>
+          <a
+            href={MAIN_WEBSITE_URL}
+            className="hidden items-center gap-1.5 whitespace-nowrap border-l border-border pl-5 text-sm text-muted-foreground transition-colors hover:text-foreground lg:inline-flex"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            Main website
+          </a>
+        </div>
 
         {/* Desktop */}
-        <div className="hidden items-center gap-8 lg:flex">
+        <div className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-8">
           {navLinks.map((l) => (
             <a
               key={l.label}
@@ -80,6 +90,10 @@ export function Navbar() {
       {/* Mobile menu */}
       {open && (
         <div id="mobile-menu" className="border-t border-border bg-background px-6 pb-6 pt-4 lg:hidden">
+          <a href={MAIN_WEBSITE_URL} className="flex items-center gap-2 py-3 text-sm text-foreground">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Main website
+          </a>
           {navLinks.map((l) => (
             <a
               key={l.label}
