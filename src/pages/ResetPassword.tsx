@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { consumeEmailLink } from "@/lib/emailLink";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,7 +17,9 @@ export default function ResetPassword() {
 
   // A valid email link signs the user in. Without a session the link is expired or already used.
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setHasSession(!!data.session));
+    consumeEmailLink()
+      .then(() => supabase.auth.getSession())
+      .then(({ data }) => setHasSession(!!data.session));
   }, []);
 
   const handleUpdate = async (e: React.FormEvent) => {
